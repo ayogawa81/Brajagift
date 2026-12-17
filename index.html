@@ -1,1 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brajagift — Koperasi Brajamusti Korpasgat</title>
+  <style>
+    :root {
+      --bg-dark: #070d1a;
+      --bg-card: #101e38;
+      --bg-panel: #0c172c;
+      --blue: #1d4ed8;
+      --orange: #f97316;
+      --orange-bright: #fb923c;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(59, 130, 246, 0.35);
+    }
 
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(29, 78, 216, 0.32), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.22), transparent 40%);
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #0b1936 0%, #173573 58%, #9a3412 100%);
+      border-bottom: 2px solid var(--orange);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    header small {
+      display: block;
+      font-size: 0.74rem;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .btn-orange { background: linear-gradient(135deg, var(--orange-bright), #ea580c); }
+    .btn-blue { background: linear-gradient(135deg, #2563eb, var(--blue)); }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-secondary { background: #334155; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #081224;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cat-chip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: var(--orange);
+      border-color: #fed7aa;
+      color: #fff;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .item-card {
+      background: linear-gradient(160deg, #142748, #0c172e);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-cat {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .item-stock {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .item-price {
+      color: #fbbf24;
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #1e293b;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(9, 17, 34, 0.96);
+      border-top: 2px solid var(--orange);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 90;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--orange);
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px; font-weight: 700; }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Brajagift</h1>
+      <small>Koperasi Brajamusti Korpasgat</small>
+    </div>
+    <button class="btn btn-blue" onclick="openSettingModal()">Atur WA / Katalog</button>
+  </header>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Cari barang koperasi..." oninput="renderCatalog()">
+      <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+    </div>
+
+    <div class="cat-bar" id="category-bar"></div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </div>
+
+  <div class="sticky-bar">
+    <div>
+      <div style="font-size:0.75rem; color:var(--muted);">Keranjang: <strong id="bar-count">0 item</strong></div>
+      <div style="font-size:1.05rem; font-weight:900; color:#fbbf24;" id="bar-total">Rp 0</div>
+    </div>
+    <button class="btn btn-orange" style="padding:10px 16px;" onclick="openCheckoutModal()">Lihat Pesanan & Kirim WA</button>
+  </div>
+
+  <!-- MODAL KERANJANG & CHECKOUT WHATSAPP -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Pesanan Anggota (Brajagift)</h3>
+        <button class="btn btn-sm btn-secondary" onclick="closeModal('checkout-modal')">Tutup</button>
+      </div>
+
+      <div id="cart-list"></div>
+
+      <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.05rem; margin:12px 0; color:#fbbf24;">
+        <span>Total Pesanan</span>
+        <span id="modal-total">Rp 0</span>
+      </div>
+
+      <div class="form-group">
+        <label>Pangkat / Nama Anggota *</label>
+        <input type="text" id="buyer-name" placeholder="Contoh: Serka Budi Santoso">
+      </div>
+      <div class="form-group">
+        <label>Satuan / Bagian / Ruangan</label>
+        <input type="text" id="buyer-unit" placeholder="Contoh: Slog / Denma / Gupus">
+      </div>
+      <div class="form-group">
+        <label>Metode Pengambilan</label>
+        <select id="pickup-method">
+          <option value="Ambil di Koperasi">Ambil di Koperasi</option>
+          <option value="Antar ke Ruangan / Satuan">Antar ke Ruangan / Satuan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Metode Pembayaran</label>
+        <select id="pay-method">
+          <option value="Tunai">Tunai / Cash</option>
+          <option value="Kasbon / Tagihan Anggota">Kasbon / Tagihan Anggota</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Catatan Tambahan</label>
+        <input type="text" id="buyer-note" placeholder="Opsional...">
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-success" style="flex:1; padding:11px;" onclick="sendOrderWhatsApp()">Kirim Pesanan ke WhatsApp</button>
+        <button class="btn btn-secondary" onclick="clearCart()">Kosongkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN WA & KATALOG CEPAT -->
+  <div class="modal" id="setting-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Pengaturan Brajagift</h3>
+        <button class="btn btn-sm btn-secondary" onclick="closeModal('setting-modal')">Tutup</button>
+      </div>
+      <div class="form-group">
+        <label>Nomor WhatsApp Admin Koperasi (format 628...)</label>
+        <input type="text" id="wa-number-input" placeholder="6281234567890">
+      </div>
+      <div class="form-group">
+        <label>URL CSV Google Sheets (Opsional — kolom: id,kode,nama,kategori,harga,stok)</label>
+        <input type="text" id="csv-url-input" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-blue" onclick="saveSettingsAndSync()">Simpan & Muat Data</button>
+        <button class="btn btn-secondary" onclick="resetDefaultCatalog()">Katalog Bawaan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG_KEY = 'brajagift_korpasgat_cfg_v1';
+
+    const DEFAULT_ITEMS = [
+      { id: 1, code: '8991001', name: 'Beras Premium 5kg', category: 'Sembako', price: 68000, stock: 25 },
+      { id: 2, code: '8991002', name: 'Minyak Goreng 1L', category: 'Sembako', price: 16500, stock: 40 },
+      { id: 3, code: '8991003', name: 'Gula Pasir 1kg', category: 'Sembako', price: 17500, stock: 30 },
+      { id: 4, code: '8991004', name: 'Telur Ayam 1kg', category: 'Sembako', price: 28000, stock: 15 },
+      { id: 5, code: '8992001', name: 'Kopi Sachet (Renteng)', category: 'Minuman', price: 15000, stock: 35 },
+      { id: 6, code: '8992002', name: 'Air Mineral Dus (24x600ml)', category: 'Minuman', price: 42000, stock: 20 },
+      { id: 7, code: '8993001', name: 'Sabun Mandi Cair', category: 'Kebutuhan Harian', price: 22000, stock: 18 }
+    ];
+
+    let state = {
+      waNumber: '6281234567890',
+      csvUrl: '',
+      items: [...DEFAULT_ITEMS],
+      selectedCategory: 'Semua',
+      cart: {}
+    };
+
+    function formatRp(n) {
+      return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
+        if (saved.waNumber) state.waNumber = saved.waNumber;
+        if (saved.csvUrl) state.csvUrl = saved.csvUrl;
+        if (Array.isArray(saved.items) && saved.items.length > 0) state.items = saved.items;
+      } catch {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify({
+          waNumber: state.waNumber,
+          csvUrl: state.csvUrl,
+          items: state.items
+        }));
+      } catch {}
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('category-bar');
+      const cats = ['Semua', ...new Set(state.items.map(i => i.category || 'Umum'))];
+      bar.innerHTML = cats.map(c => `
+        <button class="cat-chip ${state.selectedCategory === c ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function resetSearch() {
+      document.getElementById('search-input').value = '';
+      state.selectedCategory = 'Semua';
+      renderCategories();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const grid = document.getElementById('catalog-grid');
+      const list = state.items.filter(item => {
+        const matchCat = state.selectedCategory === 'Semua' || (item.category || 'Umum') === state.selectedCategory;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || String(item.code || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = list.map(item => {
+        const qty = state.cart[item.id] || 0;
+        return `
+          <div class="item-card">
+            <div>
+              <div class="item-cat">${item.category || 'Umum'}</div>
+              <div class="item-name">${item.name}</div>
+              <div class="item-stock">Stok: ${item.stock}</div>
+            </div>
+            <div>
+              <div class="item-price" style="margin-bottom:8px;">${formatRp(item.price)}</div>
+              <div class="qty-row">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                <strong>${qty}</strong>
+                <button class="qty-btn" style="background:#ea580c;" onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') || '<p style="color:var(--muted);">Barang tidak ditemukan.</p>';
+
+      updateBottomBar();
+    }
+
+    function changeQty(id, delta) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete state.cart[id];
+      } else if (next > item.stock) {
+        alert('Jumlah melebihi stok tersedia (' + item.stock + ').');
+        return;
+      } else {
+        state.cart[id] = next;
+      }
+      renderCatalog();
+    }
+
+    function clearCart() {
+      state.cart = {};
+      renderCatalog();
+      renderCartModal();
+    }
+
+    function getCartSummary() {
+      let count = 0;
+      let total = 0;
+      const lines = [];
+      Object.entries(state.cart).forEach(([id, qty]) => {
+        const item = state.items.find(i => String(i.id) === String(id));
+        if (item && qty > 0) {
+          const sub = item.price * qty;
+          count += qty;
+          total += sub;
+          lines.push({ item, qty, sub });
+        }
+      });
+      return { count, total, lines };
+    }
+
+    function updateBottomBar() {
+      const { count, total } = getCartSummary();
+      document.getElementById('bar-count').innerText = count + ' item';
+      document.getElementById('bar-total').innerText = formatRp(total);
+    }
+
+    function openCheckoutModal() {
+      renderCartModal();
+      document.getElementById('checkout-modal').classList.add('open');
+    }
+
+    function renderCartModal() {
+      const { total, lines } = getCartSummary();
+      const box = document.getElementById('cart-list');
+      if (lines.length === 0) {
+        box.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Keranjang masih kosong.</p>';
+      } else {
+        box.innerHTML = lines.map(({ item, qty, sub }) => `
+          <div class="cart-line">
+            <div>
+              <strong>${item.name}</strong><br>
+              <small style="color:var(--muted);">${qty} x ${formatRp(item.price)}</small>
+            </div>
+            <strong>${formatRp(sub)}</strong>
+          </div>
+        `).join('');
+      }
+      document.getElementById('modal-total').innerText = formatRp(total);
+    }
+
+    function sendOrderWhatsApp() {
+      const { lines, total } = getCartSummary();
+      if (lines.length === 0) return alert('Keranjang belanja masih kosong.');
+      const name = document.getElementById('buyer-name').value.trim();
+      if (!name) return alert('Silakan isi nama anggota.');
+
+      const unit = document.getElementById('buyer-unit').value.trim() || '-';
+      const pickup = document.getElementById('pickup-method').value;
+      const pay = document.getElementById('pay-method').value;
+      const note = document.getElementById('buyer-note').value.trim() || '-';
+
+      const itemText = lines.map(({ item, qty, sub }, idx) =>
+        `${idx + 1}. ${item.name} (${qty}x) = ${formatRp(sub)}`
+      ).join('\n');
+
+      const msg =
+        `*PESANAN BRAJAGIFT — KOPERASI BRAJAMUSTI*\n` +
+        `Nama: ${name}\n` +
+        `Satuan/Bagian: ${unit}\n` +
+        `Pengambilan: ${pickup}\n` +
+        `Pembayaran: ${pay}\n` +
+        `-----------------------------\n` +
+        `${itemText}\n` +
+        `-----------------------------\n` +
+        `*Total: ${formatRp(total)}*\n` +
+        `Catatan: ${note}`;
+
+      const cleanPhone = (state.waNumber || '').replace(/\D/g, '');
+      const url = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function openSettingModal() {
+      document.getElementById('wa-number-input').value = state.waNumber;
+      document.getElementById('csv-url-input').value = state.csvUrl;
+      document.getElementById('setting-modal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function parseSimpleCSV(text) {
+      const rows = text.trim().split(/\r?\n/).filter(Boolean);
+      if (rows.length < 2) return [];
+      const headers = rows[0].split(',').map(h => h.replace(/^"|"$/g, '').trim().toLowerCase());
+      return rows.slice(1).map((line, idx) => {
+        const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = cols[i] || ''; });
+        return {
+          id: obj.id || (idx + 1),
+          code: obj.kode || '',
+          name: obj.nama || `Barang ${idx + 1}`,
+          category: obj.kategori || 'Umum',
+          price: Number(obj.harga) || 0,
+          stock: Number(obj.stok) || 0
+        };
+      }).filter(x => x.name && x.price > 0);
+    }
+
+    async function saveSettingsAndSync() {
+      state.waNumber = document.getElementById('wa-number-input').value.trim() || '6281234567890';
+      state.csvUrl = document.getElementById('csv-url-input').value.trim();
+
+      if (state.csvUrl) {
+        try {
+          const res = await fetch(state.csvUrl);
+          const csvText = await res.text();
+          const parsed = parseSimpleCSV(csvText);
+          if (parsed.length > 0) {
+            state.items = parsed;
+            alert('Katalog berhasil diperbarui dari Google Sheets CSV (' + parsed.length + ' barang).');
+          } else {
+            alert('CSV terbaca namun tidak ada baris barang valid.');
+          }
+        } catch {
+          alert('Gagal memuat CSV. Pastikan link sudah di-Publish to web sebagai CSV.');
+        }
+      } else {
+        alert('Nomor WhatsApp berhasil disimpan.');
+      }
+
+      saveState();
+      closeModal('setting-modal');
+      renderCategories();
+      renderCatalog();
+    }
+
+    function resetDefaultCatalog() {
+      state.items = [...DEFAULT_ITEMS];
+      state.csvUrl = '';
+      saveState();
+      document.getElementById('csv-url-input').value = '';
+      renderCategories();
+      renderCatalog();
+      alert('Katalog dikembalikan ke data bawaan.');
+    }
+
+    loadState();
+    renderCategories();
+    renderCatalog();
+  </script>
+</body>
+</html>
