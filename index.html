@@ -224,7 +224,7 @@
     const PIN_KEY = 'brajagift_admin_pin_hash';
     const DEFAULT_PIN_HASH = simpleHash('2604');
     const DEFAULT_GSHEET_URL = 'https://docs.google.com/spreadsheets/d/1BJ_13pv-gTnJp6zvzLryVrCt97qLzom89LWzUC1XnEU/edit?usp=sharing';
-    const DEFAULT_GSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybGD5YtxQr1U1w0_IASYIEwj6MfDpJ6-jzM-ZXVmTy8ct73fCS4DVOF3UWR-_xRQOO/exec';
+    const DEFAULT_GSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwTkL_yRMp7UDwW865YV2aB-sMDylb6Kz6x6-IY9hjQjwUz5F94C6GGxqE0Tk1X_mfQ/exec';
 
     const DEFAULT_ITEMS = [
       { code: '8991001', name: 'Beras Premium 5kg', category: 'Sembako', price: 68000, oldPrice: 72000, stock: 25, photo: '' },
@@ -662,27 +662,46 @@
                   photo: dataUrl
                 })
               });
-              showToast('Foto terpasang & dikirim ke Google Sheets!');
+              showToast('Foto disimpan lokal & dikirim ke Google Sheets!');
             } catch (_) {
               showToast('Foto disimpan lokal, gagal kirim ke Google Sheets.');
             }
           } else {
-            showToast('Foto berhasil dipasang!');
+            showToast('Foto berhasil dipasang (lokal).');
           }
+          e.target.value = '';
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
-      e.target.value = '';
     }
 
-    function saveBasicSettings() {
+    async function saveBasicSettings() {
       state.waNumber = document.getElementById('waInput').value.trim();
       state.promoTag = document.getElementById('promoTagInput').value.trim();
       state.gsheetUrl = document.getElementById('gsheetUrlInput').value.trim();
       state.gscriptUrl = document.getElementById('gscriptUrlInput').value.trim();
       saveState();
       renderPromoTag();
+
+      if (state.gscriptUrl && state.waNumber) {
+        try {
+          await fetch(state.gscriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'updateWa',
+              waNumber: state.waNumber
+            })
+          });
+          showToast('Pengaturan & Nomor WA tersimpan ke Google Sheets!');
+          return;
+        } catch (_) {
+          showToast('Disimpan lokal, gagal kirim WA ke Google Sheets.');
+          return;
+        }
+      }
       showToast('Pengaturan disimpan!');
     }
 
@@ -715,6 +734,10 @@
         headers.forEach((h, idx) => obj[h] = cols[idx] ?? '');
         if (String(obj.code || '').toUpperCase() === '__ADMIN_PIN__') {
           if (obj.name) localStorage.setItem(PIN_KEY, obj.name);
+          continue;
+        }
+        if (String(obj.code || '').toUpperCase() === '__WA_ADMIN__') {
+          if (obj.name) state.waNumber = String(obj.name).trim();
           continue;
         }
         if (!obj.name) continue;
