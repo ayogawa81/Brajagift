@@ -530,6 +530,152 @@
       updateDiscInfo();
     }
 
+    function updateDiscInfo() {
+      const sel = document.getElementById('discItemSelect');
+      const info = document.getElementById('discCurrentPrice');
+      const oldInput = document.getElementById('discOldPriceInput');
+      if (!sel || !info) return;
+      const item = state.items.find(i => itemKey(i) === sel.value);
+      if (!item) {
+        info.textContent = 'Harga jual saat ini: -';
+        if (oldInput) oldInput.value = '';
+        return;
+      }
+      info.textContent = `Harga jual saat ini: ${formatRp(item.price)}`;
+      if (oldInput) oldInput.value = item.oldPrice > 0 ? item.oldPrice : '';
+    }
+
+    async function handleFileImport(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const mode = document.getElementById('syncModeSelect')?.value || 'replace';
+      const lowerName = file.name.toLowerCase();
+
+      try {
+        if (lowerName.endsWith('.db')) {
+          try {
+            const rawText = (await file.text()).trim();
+            if (rawText.startsWith('{') || rawText.startsWith('[')) {
+              const parsed = JSON.parse(rawText);
+              const items = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
+              if (items.length) {
+                mergeCatalog(items, mode);
+                showToast(`Impor .DB (JSON) berhasil: ${items.length} barang`);
+                e.target.value = '';
+                return;
+              }
+            }
+          } catch (_) {}
+
+          const buf = await file.arrayBuffer();
+          const SQL = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${f}` });
+          const db = new SQL.Database(new Uint8Array(buf));
+          const tablesRes = db.exec("SELECT name FROM sqlite_master WHERE type='table'");
+          const tables = tablesRes[0]?.values?.map(v => v[0]) || [];
+          let found = [];
+          for (const t of tables) {
+            try {
+              const r = db.exec(`SELECT * FROM "${t}" LIMIT 5000`);
+              if (!r.length) continue;
+              const cols = r[0].columns.map(c => c.toLowerCase());
+              const idxName = cols.findIndex(c => c.includes('name') || c.includes('nama') || c.includes('produk'));
+              const idxPrice = cols.findIndex(c => c.includes('price') || c.includes('harga'));
+              if (idxName >= 0 && idxPrice >= 0) {
+                const idxCode = cols.findIndex(c => c.includes('code') || c.includes('kode') || c.includes('sku'));
+                const idxCat = cols.findIndex(c => c.includes('cat') || c.includes('kategori'));
+                const idxStock = cols.findIndex(c => c.includes('stock') || c.includes('stok') || c.includes('qty'));
+                found = r[0].values.map(row => ({
+                  code: idxCode >= 0 ? String(row[idxCode] ?? '') : '',
+                  name: String(row[idxName] ?? ''),
+                  category: idxCat >= 0 ? String(row[idxCat] || 'Umum') : 'Umum',
+                  price: Number(row[idxPrice]) || 0,
+                  oldPrice: 0,
+                  stock: idxStock >= 0 ? Number(row[idxStock]) || 0 : 0
+                })).filter(x => x.name);
+                if (found.length) break;
+              }
+            } catch (_) {}
+          }
+          if (!found.length) throw new Error('Tabel barang tidak ditemukan di .DB');
+          mergeCatalog(found, mode);
+          showToast(`Impor .DB berhasil: ${found.length} barang`);
+        } else {
+          const text = await file.text();
+          if (lowerName.endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            if (parsed.waNumber) state.waNumber = parsed.waNumber;
+            if (typeof parsed.promoTag === 'string') state.promoTag = parsed.promoTag;
+            if (parsed.gsheetUrl) state.gsheetUrl = parsed.gsheetUrl;
+            if (parsed.adminPinHash) localStorage.setItem(PIN_KEY, parsed.adminPinHash);
+            const items = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
+            if (!items.length) throw new Error('Data kosong');
+            mergeCatalog(items, mode);
+            renderPromoTag();
+            showToast(`Impor .JSON berhasil: ${items.length} barang`);
+          } else {
+            const items = parseCSV(text);
+            if (!items.length) throw new Error('CSV kosong');
+            mergeCatalog(items, mode);
+            showToast(`Impor .CSV berhasil: ${items.length} barang`);
+          }
+        }
+      } catch (err) {
+        showToast('Format file tidak didukung / gagal dibaca.');
+      }
+      e.target.value = '';
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files?.[0];
+      const key = document.getElementById('photoItemSelect')?.value;
+      const item = state.items.find(i => itemKey(i) === key);
+      if (!file || !item) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 360;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+          item.photo = dataUrl;
+          saveState();
+          renderGrid();
+
+          if (state.gscriptUrl) {
+            try {
+              showToast('Menyimpan foto ke Google Sheets...');
+              await fetch(state.gscriptUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  action: 'updatePhoto',
+                  code: item.code || '',
+                  name: item.name || '',
+                  photo: dataUrl
+                })
+              });
+              showToast('Foto terpasang & dikirim ke Google Sheets!');
+            } catch (_) {
+              showToast('Foto disimpan lokal, gagal kirim ke Google Sheets.');
+            }
+          } else {
+            showToast('Foto berhasil dipasang!');
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
     function saveBasicSettings() {
       state.waNumber = document.getElementById('waInput').value.trim();
       state.promoTag = document.getElementById('promoTagInput').value.trim();
