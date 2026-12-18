@@ -26,9 +26,12 @@
       background: var(--bg-dark);
       background-image:
         radial-gradient(circle at 15% 10%, rgba(29, 78, 216, 0.32), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.22), transparent 40%);
+        radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.22), transparent 40%),
+        linear-gradient(30deg, rgba(255, 255, 255, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.02) 87.5%, rgba(255, 255, 255, 0.02)),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.02) 87.5%, rgba(255, 255, 255, 0.02));
+      background-size: 100% 100%, 100% 100%, 40px 70px, 40px 70px;
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 98px;
     }
 
     header {
@@ -37,11 +40,12 @@
       z-index: 40;
       background: linear-gradient(135deg, #0b1936 0%, #173573 58%, #9a3412 100%);
       border-bottom: 2px solid var(--orange);
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
 
     header h1 {
@@ -50,13 +54,15 @@
       font-weight: 900;
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      line-height: 1.1;
     }
 
     header small {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #fde68a;
       font-weight: 700;
+      margin-top: 2px;
     }
 
     .btn {
@@ -64,7 +70,7 @@
       border-radius: 9px;
       padding: 8px 12px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       color: #fff;
     }
@@ -75,9 +81,36 @@
     .btn-secondary { background: #334155; }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 12px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, rgba(23, 53, 115, 0.92), rgba(154, 52, 18, 0.88));
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner strong { display: block; font-size: 0.95rem; color: #fff; }
+    .hero-banner span { font-size: 0.78rem; color: #fde68a; }
+
+    .promo-tag {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .search-box {
@@ -124,57 +157,71 @@
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 11px;
     }
 
     .item-card {
       background: linear-gradient(160deg, #142748, #0c172e);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
+      border-radius: 13px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .item-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #091326;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .item-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .item-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .item-cat {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #93c5fd;
-    }
+    .item-cat { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; color: #93c5fd; }
+    .item-name { font-weight: 800; font-size: 0.9rem; line-height: 1.25; margin-top: 2px; cursor: pointer; }
+    .item-stock { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+    .price-strike { font-size: 0.74rem; color: #94a3b8; text-decoration: line-through; }
+    .item-price { color: #fbbf24; font-weight: 900; font-size: 0.96rem; }
 
-    .item-name {
-      font-weight: 800;
-      font-size: 0.92rem;
-      line-height: 1.25;
-      margin-top: 2px;
-    }
-
-    .item-stock {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .item-price {
-      color: #fbbf24;
-      font-weight: 900;
-      font-size: 0.96rem;
-    }
-
-    .qty-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
+    .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .qty-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.2);
       background: #1e293b;
       color: #fff;
@@ -187,7 +234,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(9, 17, 34, 0.96);
+      background: rgba(9, 17, 34, 0.97);
       border-top: 2px solid var(--orange);
       padding: 10px 14px;
       display: flex;
@@ -228,9 +275,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 8px 0;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       font-size: 0.86rem;
+    }
+
+    .cart-mini-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* Non-blocking toast notification to replace alert() */
+    .toast-box {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #0f172a;
+      color: #fde68a;
+      border: 1px solid var(--orange);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
@@ -240,10 +324,20 @@
       <h1>Brajagift</h1>
       <small>Koperasi Brajamusti Korpasgat</small>
     </div>
-    <button class="btn btn-blue" onclick="openSettingModal()">Atur WA / Katalog</button>
+    <button class="btn btn-blue" onclick="openSettingModal()">Atur WA / Sync</button>
   </header>
 
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+
   <div class="container">
+    <div class="hero-banner">
+      <div>
+        <strong>Belanja Kebutuhan Satuan &amp; Anggota Lebih Praktis</strong>
+        <span>Mode Pratinjau (tanpa manifest &amp; sw) — pilih barang lalu kirim pesanan ke WA</span>
+      </div>
+      <span class="promo-tag">Demo Pratinjau</span>
+    </div>
+
     <div class="search-box">
       <input type="text" id="search-input" placeholder="Cari barang koperasi..." oninput="renderCatalog()">
       <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
@@ -258,7 +352,21 @@
       <div style="font-size:0.75rem; color:var(--muted);">Keranjang: <strong id="bar-count">0 item</strong></div>
       <div style="font-size:1.05rem; font-weight:900; color:#fbbf24;" id="bar-total">Rp 0</div>
     </div>
-    <button class="btn btn-orange" style="padding:10px 16px;" onclick="openCheckoutModal()">Lihat Pesanan & Kirim WA</button>
+    <button class="btn btn-orange" style="padding:10px 16px;" onclick="openCheckoutModal()">Lihat Pesanan &amp; Kirim WA</button>
+  </div>
+
+  <!-- MODAL DETAIL BARANG -->
+  <div class="modal" id="detail-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;" id="detail-title">Detail Barang</h3>
+        <button class="btn btn-sm btn-secondary" onclick="closeModal('detail-modal')">Tutup</button>
+      </div>
+      <img id="detail-img" src="" alt="" style="width:100%; max-height:220px; object-fit:cover; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
+      <div id="detail-meta" style="font-size:0.82rem; color:#93c5fd; margin-bottom:6px;"></div>
+      <div id="detail-price" style="font-size:1.1rem; font-weight:900; color:#fbbf24; margin-bottom:12px;"></div>
+      <button id="detail-add-btn" class="btn btn-orange" style="width:100%; padding:11px;">+ Tambah ke Keranjang</button>
+    </div>
   </div>
 
   <!-- MODAL KERANJANG & CHECKOUT WHATSAPP -->
@@ -307,77 +415,586 @@
         <button class="btn btn-success" style="flex:1; padding:11px;" onclick="sendOrderWhatsApp()">Kirim Pesanan ke WhatsApp</button>
         <button class="btn btn-secondary" onclick="clearCart()">Kosongkan</button>
       </div>
+
+      <div id="wa-fallback-box" style="display:none; margin-top:10px; padding:10px; border-radius:10px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.45);">
+        <div style="font-size:0.78rem; color:#a7f3d0; margin-bottom:8px;">Jika tab WhatsApp tidak terbuka otomatis, gunakan tombol di bawah:</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="flex:1; text-align:center; text-decoration:none;">Buka Link WA</a>
+          <button type="button" class="btn btn-secondary" onclick="copyOrderMessage()">Salin Pesan</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL PENGATURAN WA & KATALOG CEPAT -->
+  <!-- MODAL LOGIN ADMIN PIN -->
+  <div class="modal" id="admin-login-modal">
+    <div class="modal-card" style="max-width:360px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Login Admin</h3>
+        <button class="btn btn-sm btn-secondary" onclick="closeModal('admin-login-modal')">Tutup</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">Pengaturan WA &amp; Sinkronisasi hanya untuk admin. PIN default demo: <strong style="color:#fde68a;">2604</strong></p>
+      <div class="form-group">
+        <label>PIN Admin</label>
+        <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAdminPin();}">
+      </div>
+      <div id="admin-lockout-msg" style="font-size:0.78rem; color:#fca5a5; min-height:18px; margin-bottom:8px;"></div>
+      <button class="btn btn-orange" style="width:100%; padding:10px;" onclick="verifyAdminPin()">Masuk Admin</button>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN WA, SYNC .DB & FOTO -->
   <div class="modal" id="setting-modal">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <h3 style="margin:0;">Pengaturan Brajagift</h3>
-        <button class="btn btn-sm btn-secondary" onclick="closeModal('setting-modal')">Tutup</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-secondary" onclick="lockAdminSession()">Kunci Admin</button>
+          <button class="btn btn-secondary" onclick="closeModal('setting-modal')">Tutup</button>
+        </div>
       </div>
+
       <div class="form-group">
         <label>Nomor WhatsApp Admin Koperasi (format 628...)</label>
         <input type="text" id="wa-number-input" placeholder="6281234567890">
       </div>
+
       <div class="form-group">
-        <label>URL CSV Google Sheets (Opsional — kolom: id,kode,nama,kategori,harga,stok)</label>
-        <input type="text" id="csv-url-input" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
+        <label>Jembatan via Backup Kasir (.DB / .JSON / .CSV)</label>
+        <input type="file" id="db-backup-input" accept=".db,.json,.csv" onchange="importFromKasirDB(event)" style="display:none;">
+        <button type="button" class="btn btn-blue" style="width:100%; padding:10px; margin-bottom:6px;" onclick="document.getElementById('db-backup-input').click()">Import Backup Kasir (.DB / .JSON / .CSV)</button>
+        <small id="last-sync-info" style="display:block; margin-top:4px; font-size:0.75rem; color:#93c5fd;">Belum pernah sinkronisasi offline.</small>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-blue" onclick="saveSettingsAndSync()">Simpan & Muat Data</button>
+      <div class="form-group">
+        <label>Mode Sinkronisasi Harga &amp; Stok</label>
+        <select id="sync-mode-select">
+          <option value="merge">Gabung &amp; Update (pertahankan foto &amp; barang lain)</option>
+          <option value="replace">Ganti Semua Katalog dari File Kasir</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-success" style="flex:1; padding:9px;" onclick="exportCatalogJSON()">Ekspor .JSON (Kasir)</button>
+        <button class="btn btn-secondary" style="flex:1; padding:9px;" onclick="exportCatalogCSV()">Ekspor .CSV (Excel)</button>
+      </div>
+      <button class="btn btn-orange" style="width:100%; padding:9px; margin-bottom:10px;" onclick="syncFromLocalKasirStorage()">Sinkron Langsung dari Kasir (Browser Ini)</button>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+      <div style="font-size:0.84rem; font-weight:800; color:#fed7aa; margin-bottom:8px;">Coba Pasang Foto dari HP / Galeri</div>
+      <div class="form-group">
+        <label>Pilih Barang</label>
+        <select id="photo-item-select"></select>
+      </div>
+      <div class="form-group">
+        <label>Pilih Foto (Otomatis dikompres)</label>
+        <input type="file" id="photo-file-input" accept="image/*" onchange="handlePhotoUpload(event)">
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn btn-blue" onclick="saveSettings()">Simpan Pengaturan</button>
         <button class="btn btn-secondary" onclick="resetDefaultCatalog()">Katalog Bawaan</button>
       </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+      <div style="font-size:0.84rem; font-weight:800; color:#fed7aa; margin-bottom:8px;">Ganti PIN Admin</div>
+      <div class="form-group">
+        <label>PIN Baru (4–8 digit angka)</label>
+        <input type="password" id="new-admin-pin-input" inputmode="numeric" maxlength="8" placeholder="••••">
+      </div>
+      <div class="form-group">
+        <label>Konfirmasi PIN Baru</label>
+        <input type="password" id="confirm-admin-pin-input" inputmode="numeric" maxlength="8" placeholder="••••">
+      </div>
+      <button class="btn btn-orange" style="width:100%; padding:10px;" onclick="changeAdminPin()">Simpan PIN Baru</button>
     </div>
   </div>
 
   <script>
-    const CONFIG_KEY = 'brajagift_korpasgat_cfg_v1';
+    const CONFIG_KEY = 'brajagift_korpasgat_preview_v1';
+    const KASIR_STORAGE_KEY = 'brajamusti_korpasgat_pos_db_v2';
+    const ADMIN_AUTH_KEY = 'brajagift_admin_auth_v1';
+    const DEFAULT_ADMIN_PIN = '2604';
+    const MAX_PIN_ATTEMPTS = 3;
+    const LOCKOUT_MS = 30000;
+    let toastTimer = null;
+    let lastWaMessage = '';
+    let adminUnlockedSession = false;
+    let adminAuth = {
+      pinHash: '',
+      failedAttempts: 0,
+      lockUntil: 0
+    };
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.innerText = message;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 2800);
+    }
+
+    function makePlaceholderSvg(label, bg1, bg2) {
+      const safe = String(label || 'Barang').slice(0, 18);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="240" fill="url(#g)"/>
+        <circle cx="160" cy="96" r="42" fill="rgba(255,255,255,0.14)"/>
+        <rect x="134" y="76" width="52" height="40" rx="8" fill="#fbbf24" opacity="0.9"/>
+        <text x="160" y="166" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="18">${safe.replace(/[<>&"]/g, '')}</text>
+        <text x="160" y="192" text-anchor="middle" fill="#fde68a" font-family="Arial,sans-serif" font-size="12">KOPERASI BRAJAMUSTI</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
 
     const DEFAULT_ITEMS = [
-      { id: 1, code: '8991001', name: 'Beras Premium 5kg', category: 'Sembako', price: 68000, stock: 25 },
-      { id: 2, code: '8991002', name: 'Minyak Goreng 1L', category: 'Sembako', price: 16500, stock: 40 },
-      { id: 3, code: '8991003', name: 'Gula Pasir 1kg', category: 'Sembako', price: 17500, stock: 30 },
-      { id: 4, code: '8991004', name: 'Telur Ayam 1kg', category: 'Sembako', price: 28000, stock: 15 },
-      { id: 5, code: '8992001', name: 'Kopi Sachet (Renteng)', category: 'Minuman', price: 15000, stock: 35 },
-      { id: 6, code: '8992002', name: 'Air Mineral Dus (24x600ml)', category: 'Minuman', price: 42000, stock: 20 },
-      { id: 7, code: '8993001', name: 'Sabun Mandi Cair', category: 'Kebutuhan Harian', price: 22000, stock: 18 }
+      { id: 1, code: '8991001', name: 'Beras Premium 5kg', category: 'Sembako', price: 68000, oldPrice: 72000, stock: 25, photo: makePlaceholderSvg('Beras 5kg', '#173573', '#0b1936') },
+      { id: 2, code: '8991002', name: 'Minyak Goreng 1L', category: 'Sembako', price: 16500, oldPrice: 18000, stock: 40, photo: makePlaceholderSvg('Minyak 1L', '#9a3412', '#173573') },
+      { id: 3, code: '8991003', name: 'Gula Pasir 1kg', category: 'Sembako', price: 17500, oldPrice: 0, stock: 30, photo: makePlaceholderSvg('Gula 1kg', '#1e3a8a', '#0f172a') },
+      { id: 4, code: '8991004', name: 'Telur Ayam 1kg', category: 'Sembako', price: 28000, oldPrice: 0, stock: 15, photo: makePlaceholderSvg('Telur 1kg', '#7c2d12', '#1e293b') },
+      { id: 5, code: '8992001', name: 'Kopi Sachet (Renteng)', category: 'Minuman', price: 15000, oldPrice: 0, stock: 35, photo: makePlaceholderSvg('Kopi Renteng', '#1d4ed8', '#091124') },
+      { id: 6, code: '8992002', name: 'Air Mineral Dus', category: 'Minuman', price: 42000, oldPrice: 45000, stock: 20, photo: makePlaceholderSvg('Air Dus', '#0369a1', '#0f172a') },
+      { id: 7, code: '8993001', name: 'Sabun Mandi Cair', category: 'Kebutuhan Harian', price: 22000, oldPrice: 0, stock: 18, photo: makePlaceholderSvg('Sabun Cair', '#b45309', '#172554') }
     ];
 
     let state = {
       waNumber: '6281234567890',
-      csvUrl: '',
-      items: [...DEFAULT_ITEMS],
+      items: DEFAULT_ITEMS.map(x => ({ ...x })),
       selectedCategory: 'Semua',
-      cart: {}
+      cart: {},
+      lastSyncAt: ''
     };
 
     function formatRp(n) {
       return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
     }
 
+    function getItemPhoto(item) {
+      return item.photo || makePlaceholderSvg(item.name, '#173573', '#0b1936');
+    }
+
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
         if (saved.waNumber) state.waNumber = saved.waNumber;
-        if (saved.csvUrl) state.csvUrl = saved.csvUrl;
-        if (Array.isArray(saved.items) && saved.items.length > 0) state.items = saved.items;
-      } catch {}
+        if (typeof saved.lastSyncAt === 'string') state.lastSyncAt = saved.lastSyncAt;
+        if (Array.isArray(saved.items) && saved.items.length > 0) {
+          state.items = saved.items.map(it => ({
+            ...it,
+            photo: it.photo || makePlaceholderSvg(it.name, '#173573', '#0b1936')
+          }));
+        }
+      } catch (err) {
+        console.error('Gagal memuat state:', err);
+      }
+      loadAdminAuth();
+    }
+
+    function loadAdminAuth() {
+      try {
+        const savedAuth = JSON.parse(localStorage.getItem(ADMIN_AUTH_KEY) || '{}');
+        adminAuth = {
+          pinHash: typeof savedAuth.pinHash === 'string' ? savedAuth.pinHash : '',
+          failedAttempts: Number(savedAuth.failedAttempts) || 0,
+          lockUntil: Number(savedAuth.lockUntil) || 0
+        };
+      } catch (err) {
+        adminAuth = { pinHash: '', failedAttempts: 0, lockUntil: 0 };
+      }
+    }
+
+    function saveAdminAuth() {
+      try {
+        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify(adminAuth));
+      } catch (err) {
+        console.error('Gagal menyimpan status admin:', err);
+      }
+    }
+
+    function fallbackHash(text) {
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return 'fnv1a:' + (hash >>> 0).toString(16);
+    }
+
+    async function hashPin(pin) {
+      const payload = `brajagift-pin:${pin}`;
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const data = new TextEncoder().encode(payload);
+          const digest = await window.crypto.subtle.digest('SHA-256', data);
+          const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+          return 'sha256:' + hex;
+        }
+      } catch (err) {
+        // Fallback if Web Crypto is unavailable
+      }
+      return fallbackHash(payload);
+    }
+
+    async function ensureDefaultPinHash() {
+      if (!adminAuth.pinHash) {
+        adminAuth.pinHash = await hashPin(DEFAULT_ADMIN_PIN);
+        saveAdminAuth();
+      }
+    }
+
+    function updateLockoutMessage() {
+      const msgEl = document.getElementById('admin-lockout-msg');
+      if (!msgEl) return;
+      const remainingMs = adminAuth.lockUntil - Date.now();
+      if (remainingMs > 0) {
+        const sec = Math.ceil(remainingMs / 1000);
+        msgEl.innerText = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sec} detik.`;
+      } else {
+        msgEl.innerText = '';
+      }
+    }
+
+    function openSettingModal() {
+      if (adminUnlockedSession) {
+        renderSettingModalContent();
+        return;
+      }
+      const loginModal = document.getElementById('admin-login-modal');
+      if (!loginModal) {
+        showToast('Modal login admin tidak ditemukan.');
+        return;
+      }
+      const pinInput = document.getElementById('admin-pin-input');
+      if (pinInput) pinInput.value = '';
+      updateLockoutMessage();
+      loginModal.classList.add('open');
+      setTimeout(() => pinInput && pinInput.focus(), 50);
+    }
+
+    function renderSettingModalContent() {
+      document.getElementById('wa-number-input').value = state.waNumber;
+      const sel = document.getElementById('photo-item-select');
+      sel.innerHTML = state.items.map(it => `<option value="${it.id}">${it.name}</option>`).join('');
+      const syncInfo = document.getElementById('last-sync-info');
+      if (syncInfo) {
+        syncInfo.innerText = state.lastSyncAt
+          ? `Terakhir sinkron offline: ${state.lastSyncAt}`
+          : 'Belum pernah sinkronisasi offline.';
+      }
+      document.getElementById('new-admin-pin-input').value = '';
+      document.getElementById('confirm-admin-pin-input').value = '';
+      document.getElementById('setting-modal').classList.add('open');
+    }
+
+    async function verifyAdminPin() {
+      const now = Date.now();
+      if (adminAuth.lockUntil > now) {
+        updateLockoutMessage();
+        showToast('Akses admin sedang dikunci sementara.');
+        return;
+      }
+
+      const pinInput = document.getElementById('admin-pin-input');
+      const enteredPin = (pinInput?.value || '').trim();
+      if (!enteredPin) {
+        showToast('Masukkan PIN admin terlebih dahulu.');
+        return;
+      }
+
+      await ensureDefaultPinHash();
+      const enteredHash = await hashPin(enteredPin);
+
+      if (enteredHash === adminAuth.pinHash) {
+        adminUnlockedSession = true;
+        adminAuth.failedAttempts = 0;
+        adminAuth.lockUntil = 0;
+        saveAdminAuth();
+        closeModal('admin-login-modal');
+        renderSettingModalContent();
+        showToast('Sesi Admin terbuka.');
+      } else {
+        adminAuth.failedAttempts += 1;
+        if (adminAuth.failedAttempts >= MAX_PIN_ATTEMPTS) {
+          adminAuth.lockUntil = Date.now() + LOCKOUT_MS;
+          adminAuth.failedAttempts = 0;
+          saveAdminAuth();
+          updateLockoutMessage();
+          showToast('PIN salah 3x. Dikunci 30 detik.');
+        } else {
+          saveAdminAuth();
+          const sisa = MAX_PIN_ATTEMPTS - adminAuth.failedAttempts;
+          document.getElementById('admin-lockout-msg').innerText = `PIN salah. Sisa percobaan: ${sisa}x.`;
+          showToast('PIN Admin tidak sesuai.');
+        }
+        if (pinInput) pinInput.value = '';
+      }
+    }
+
+    function lockAdminSession() {
+      adminUnlockedSession = false;
+      closeModal('setting-modal');
+      showToast('Sesi Admin dikunci.');
+    }
+
+    async function changeAdminPin() {
+      if (!adminUnlockedSession) {
+        showToast('Sesi Admin belum terbuka.');
+        return;
+      }
+      const nextPin = (document.getElementById('new-admin-pin-input').value || '').trim();
+      const confirmPin = (document.getElementById('confirm-admin-pin-input').value || '').trim();
+
+      if (!/^\d{4,8}$/.test(nextPin)) {
+        showToast('PIN baru harus 4–8 digit angka.');
+        return;
+      }
+      if (nextPin !== confirmPin) {
+        showToast('Konfirmasi PIN baru tidak sama.');
+        return;
+      }
+
+      adminAuth.pinHash = await hashPin(nextPin);
+      adminAuth.failedAttempts = 0;
+      adminAuth.lockUntil = 0;
+      saveAdminAuth();
+      document.getElementById('new-admin-pin-input').value = '';
+      document.getElementById('confirm-admin-pin-input').value = '';
+      showToast('PIN Admin berhasil diperbarui.');
     }
 
     function saveState() {
       try {
         localStorage.setItem(CONFIG_KEY, JSON.stringify({
           waNumber: state.waNumber,
-          csvUrl: state.csvUrl,
-          items: state.items
+          items: state.items,
+          lastSyncAt: state.lastSyncAt || ''
         }));
-      } catch {}
+      } catch (err) {
+        console.error('Gagal menyimpan state:', err);
+      }
+    }
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function parseKasirFileContent(rawText, fileName) {
+      const text = String(rawText || '').trim();
+      if (!text) return [];
+      const isCsv = String(fileName || '').toLowerCase().endsWith('.csv') || (!text.startsWith('{') && !text.startsWith('['));
+
+      if (isCsv) {
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        if (lines.length < 2) return [];
+        const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+        const idxOf = (...keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
+        const iCode = idxOf('code', 'kode', 'barcode', 'sku');
+        const iName = idxOf('name', 'nama', 'barang', 'produk');
+        const iCat = idxOf('category', 'kategori');
+        const iPrice = idxOf('price', 'harga');
+        const iOld = idxOf('oldprice', 'harga_lama', 'coret');
+        const iStock = idxOf('stock', 'stok', 'qty');
+
+        return lines.slice(1).map((line, idx) => {
+          const cols = parseCsvLine(line);
+          return {
+            id: idx + 1,
+            code: iCode >= 0 ? cols[iCode] : '',
+            name: (iName >= 0 ? cols[iName] : cols[0]) || `Barang ${idx + 1}`,
+            category: (iCat >= 0 ? cols[iCat] : '') || 'Umum',
+            price: Number(String(iPrice >= 0 ? cols[iPrice] : 0).replace(/[^\d.-]/g, '')) || 0,
+            oldPrice: Number(String(iOld >= 0 ? cols[iOld] : 0).replace(/[^\d.-]/g, '')) || 0,
+            stock: Number(String(iStock >= 0 ? cols[iStock] : 0).replace(/[^\d.-]/g, '')) || 0
+          };
+        }).filter(p => p.name);
+      }
+
+      const data = JSON.parse(text);
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data.products)) return data.products;
+      if (Array.isArray(data.items)) return data.items;
+      return [];
+    }
+
+    function importFromKasirDB(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const mode = document.getElementById('sync-mode-select')?.value || 'merge';
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const incoming = parseKasirFileContent(e.target.result, file.name);
+          if (!Array.isArray(incoming) || incoming.length === 0) {
+            showToast('File tidak memiliki daftar barang yang valid.');
+            event.target.value = '';
+            return;
+          }
+
+          const findExisting = (code, name) => {
+            const c = String(code || '').trim();
+            const n = String(name || '').trim().toLowerCase();
+            return state.items.find(it =>
+              (c && String(it.code || '').trim() === c) ||
+              (n && String(it.name || '').trim().toLowerCase() === n)
+            );
+          };
+
+          const normalized = incoming.map((p, idx) => {
+            const name = p.name || p.nama || `Barang ${idx + 1}`;
+            const code = String(p.code || p.kode || '').trim();
+            const existing = findExisting(code, name);
+            return {
+              id: existing?.id || p.id || (Date.now() + idx),
+              code: code || existing?.code || '',
+              name,
+              category: p.category || p.kategori || existing?.category || 'Umum',
+              price: Number(p.price ?? p.harga ?? existing?.price ?? 0) || 0,
+              oldPrice: Number(p.oldPrice ?? existing?.oldPrice ?? 0) || 0,
+              stock: Number(p.stock ?? p.stok ?? existing?.stock ?? 0) || 0,
+              photo: p.photo || existing?.photo || makePlaceholderSvg(name, '#173573', '#0b1936')
+            };
+          });
+
+          if (mode === 'replace') {
+            state.items = normalized;
+          } else {
+            const nextList = [...state.items];
+            normalized.forEach(item => {
+              const c = String(item.code || '').trim();
+              const n = String(item.name || '').trim().toLowerCase();
+              const pos = nextList.findIndex(it =>
+                (c && String(it.code || '').trim() === c) ||
+                (n && String(it.name || '').trim().toLowerCase() === n)
+              );
+              if (pos >= 0) nextList[pos] = { ...nextList[pos], ...item };
+              else nextList.push(item);
+            });
+            state.items = nextList;
+          }
+
+          state.lastSyncAt = new Date().toLocaleString('id-ID');
+          state.cart = {};
+          saveState();
+          renderCategories();
+          renderCatalog();
+          renderSettingModalContent();
+          showToast(`Sinkron offline sukses (${normalized.length} barang).`);
+        } catch (err) {
+          showToast('Gagal membaca file .DB / .JSON / .CSV.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function syncFromLocalKasirStorage() {
+      try {
+        const raw = localStorage.getItem(KASIR_STORAGE_KEY);
+        if (!raw) {
+          showToast('Data kasir lokal belum ditemukan. Gunakan Impor Backup .DB / .JSON.', 'error');
+          return;
+        }
+        const kasirDb = JSON.parse(raw);
+        if (!Array.isArray(kasirDb.products) || kasirDb.products.length === 0) {
+          showToast('Daftar barang di database kasir lokal kosong.');
+          return;
+        }
+        const nextList = [...state.items];
+        kasirDb.products.forEach((p, idx) => {
+          const code = String(p.code || '').trim();
+          const name = p.name || `Barang ${idx + 1}`;
+          const pos = nextList.findIndex(it =>
+            (code && String(it.code || '').trim() === code) ||
+            String(it.name || '').trim().toLowerCase() === name.toLowerCase()
+          );
+          const merged = {
+            id: pos >= 0 ? nextList[pos].id : (p.id || Date.now() + idx),
+            code,
+            name,
+            category: pos >= 0 ? (nextList[pos].category || 'Umum') : 'Umum',
+            price: Number(p.price) || 0,
+            oldPrice: pos >= 0 ? (nextList[pos].oldPrice || 0) : 0,
+            stock: Number(p.stock) || 0,
+            photo: pos >= 0 ? (nextList[pos].photo || makePlaceholderSvg(name, '#173573', '#0b1936')) : makePlaceholderSvg(name, '#173573', '#0b1936')
+          };
+          if (pos >= 0) nextList[pos] = merged;
+          else nextList.push(merged);
+        });
+        state.items = nextList;
+        state.lastSyncAt = new Date().toLocaleString('id-ID') + ' (Kasir Lokal)';
+        state.cart = {};
+        saveState();
+        renderCategories();
+        renderCatalog();
+        renderSettingModalContent();
+        showToast(`Berhasil sinkron ${kasirDb.products.length} barang dari Kasir Offline.`);
+      } catch (err) {
+        showToast('Gagal membaca database kasir lokal.');
+      }
+    }
+
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCatalogJSON() {
+      const payload = {
+        app: 'Brajagift — Koperasi Brajamusti Korpasgat',
+        exportedAt: new Date().toISOString(),
+        products: state.items.map(({ id, code, name, category, price, oldPrice, stock }) => ({
+          id, code, name, category, price, oldPrice, stock
+        }))
+      };
+      downloadTextFile('brajagift_kasir_sync.json', JSON.stringify(payload, null, 2), 'application/json');
+      showToast('File brajagift_kasir_sync.json berhasil diunduh.');
+    }
+
+    function exportCatalogCSV() {
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['code', 'name', 'category', 'price', 'oldPrice', 'stock'].join(',');
+      const rows = state.items.map(it =>
+        [esc(it.code), esc(it.name), esc(it.category), it.price, it.oldPrice || 0, it.stock].join(',')
+      );
+      downloadTextFile('brajagift_kasir_sync.csv', [header, ...rows].join('\n'), 'text/csv;charset=utf-8;');
+      showToast('File brajagift_kasir_sync.csv berhasil diunduh.');
     }
 
     function renderCategories() {
       const bar = document.getElementById('category-bar');
+      if (!bar) return;
       const cats = ['Semua', ...new Set(state.items.map(i => i.category || 'Umum'))];
       bar.innerHTML = cats.map(c => `
         <button class="cat-chip ${state.selectedCategory === c ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
@@ -408,15 +1025,30 @@
 
       grid.innerHTML = list.map(item => {
         const qty = state.cart[item.id] || 0;
+        const hasDisc = Number(item.oldPrice) > Number(item.price);
+        const pct = hasDisc ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100) : 0;
+        const fallbackSrc = makePlaceholderSvg(item.name, '#173573', '#0b1936');
+
         return `
           <div class="item-card">
             <div>
-              <div class="item-cat">${item.category || 'Umum'}</div>
-              <div class="item-name">${item.name}</div>
-              <div class="item-stock">Stok: ${item.stock}</div>
+              <div class="item-thumb-wrap" onclick="openDetailModal(${item.id})">
+                ${hasDisc ? `<span class="badge-discount">HEMAT ${pct}%</span>` : ''}
+                <img class="item-thumb" src="${getItemPhoto(item)}" alt="${item.name.replace(/"/g, '&quot;')}" onerror="this.onerror=null;this.src='${fallbackSrc}';">
+              </div>
+              <div class="item-body" style="padding-bottom:4px;">
+                <div>
+                  <div class="item-cat">${item.category || 'Umum'}</div>
+                  <div class="item-name" onclick="openDetailModal(${item.id})">${item.name}</div>
+                  <div class="item-stock">Stok: ${item.stock}</div>
+                </div>
+              </div>
             </div>
-            <div>
-              <div class="item-price" style="margin-bottom:8px;">${formatRp(item.price)}</div>
+            <div class="item-body" style="padding-top:2px;">
+              <div>
+                ${hasDisc ? `<div class="price-strike">${formatRp(item.oldPrice)}</div>` : ''}
+                <div class="item-price">${formatRp(item.price)}</div>
+              </div>
               <div class="qty-row">
                 <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
                 <strong>${qty}</strong>
@@ -430,6 +1062,20 @@
       updateBottomBar();
     }
 
+    function openDetailModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('detail-title').innerText = item.name;
+      document.getElementById('detail-img').src = getItemPhoto(item);
+      document.getElementById('detail-meta').innerText = `Kategori: ${item.category || 'Umum'} • Kode: ${item.code || '-'} • Stok: ${item.stock}`;
+      document.getElementById('detail-price').innerText = formatRp(item.price);
+      document.getElementById('detail-add-btn').onclick = () => {
+        changeQty(item.id, 1);
+        closeModal('detail-modal');
+      };
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
     function changeQty(id, delta) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
@@ -437,7 +1083,7 @@
       if (next <= 0) {
         delete state.cart[id];
       } else if (next > item.stock) {
-        alert('Jumlah melebihi stok tersedia (' + item.stock + ').');
+        showToast('Jumlah melebihi stok tersedia (' + item.stock + ').');
         return;
       } else {
         state.cart[id] = next;
@@ -447,8 +1093,83 @@
 
     function clearCart() {
       state.cart = {};
+      lastWaMessage = '';
+      const fb = document.getElementById('wa-fallback-box');
+      if (fb) fb.style.display = 'none';
       renderCatalog();
       renderCartModal();
+      showToast('Keranjang dikosongkan.');
+    }
+    function copyOrderMessage() {
+      if (!lastWaMessage) {
+        showToast('Belum ada pesan pesanan untuk disalin.');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = lastWaMessage;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Pesan pesanan berhasil disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin pesan.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function sendOrderWhatsApp() {
+      const { lines, total } = getCartSummary();
+      if (lines.length === 0) {
+        showToast('Keranjang masih kosong. Klik tombol + pada barang dulu.');
+        return;
+      }
+      const name = document.getElementById('buyer-name').value.trim();
+      if (!name) {
+        showToast('Silakan isi Pangkat / Nama Anggota.');
+        return;
+      }
+
+      const unit = document.getElementById('buyer-unit').value.trim() || '-';
+      const pickup = document.getElementById('pickup-method').value;
+      const pay = document.getElementById('pay-method').value;
+      const note = document.getElementById('buyer-note').value.trim() || '-';
+
+      const itemText = lines.map(({ item, qty, sub }, idx) =>
+        `${idx + 1}. ${item.name} (${qty}x) = ${formatRp(sub)}`
+      ).join('\n');
+
+      const msg =
+        `*PESANAN BRAJAGIFT — KOPERASI BRAJAMUSTI*\n` +
+        `Nama: ${name}\n` +
+        `Satuan/Bagian: ${unit}\n` +
+        `Pengambilan: ${pickup}\n` +
+        `Pembayaran: ${pay}\n` +
+        `-----------------------------\n` +
+        `${itemText}\n` +
+        `-----------------------------\n` +
+        `*Total: ${formatRp(total)}*\n` +
+        `Catatan: ${note}`;
+
+      lastWaMessage = msg;
+      const cleanPhone = (state.waNumber || '').replace(/\D/g, '');
+      const url = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+      const fb = document.getElementById('wa-fallback-box');
+      const link = document.getElementById('wa-direct-link');
+      if (link) link.href = url;
+      if (fb) fb.style.display = 'block';
+
+      try {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        // Fallback links remain visible below the button
+      }
+      showToast('Siap! Gunakan tombol "Buka Link WA" jika tab tidak terbuka.');
     }
 
     function getCartSummary() {
@@ -486,9 +1207,12 @@
       } else {
         box.innerHTML = lines.map(({ item, qty, sub }) => `
           <div class="cart-line">
-            <div>
-              <strong>${item.name}</strong><br>
-              <small style="color:var(--muted);">${qty} x ${formatRp(item.price)}</small>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <img class="cart-mini-thumb" src="${getItemPhoto(item)}" alt="">
+              <div>
+                <strong>${item.name}</strong><br>
+                <small style="color:var(--muted);">${qty} x ${formatRp(item.price)}</small>
+              </div>
             </div>
             <strong>${formatRp(sub)}</strong>
           </div>
@@ -497,108 +1221,56 @@
       document.getElementById('modal-total').innerText = formatRp(total);
     }
 
-    function sendOrderWhatsApp() {
-      const { lines, total } = getCartSummary();
-      if (lines.length === 0) return alert('Keranjang belanja masih kosong.');
-      const name = document.getElementById('buyer-name').value.trim();
-      if (!name) return alert('Silakan isi nama anggota.');
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      const id = document.getElementById('photo-item-select').value;
+      const item = state.items.find(it => String(it.id) === String(id));
+      if (!file || !item) return;
 
-      const unit = document.getElementById('buyer-unit').value.trim() || '-';
-      const pickup = document.getElementById('pickup-method').value;
-      const pay = document.getElementById('pay-method').value;
-      const note = document.getElementById('buyer-note').value.trim() || '-';
-
-      const itemText = lines.map(({ item, qty, sub }, idx) =>
-        `${idx + 1}. ${item.name} (${qty}x) = ${formatRp(sub)}`
-      ).join('\n');
-
-      const msg =
-        `*PESANAN BRAJAGIFT — KOPERASI BRAJAMUSTI*\n` +
-        `Nama: ${name}\n` +
-        `Satuan/Bagian: ${unit}\n` +
-        `Pengambilan: ${pickup}\n` +
-        `Pembayaran: ${pay}\n` +
-        `-----------------------------\n` +
-        `${itemText}\n` +
-        `-----------------------------\n` +
-        `*Total: ${formatRp(total)}*\n` +
-        `Catatan: ${note}`;
-
-      const cleanPhone = (state.waNumber || '').replace(/\D/g, '');
-      const url = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 480;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          item.photo = canvas.toDataURL('image/jpeg', 0.72);
+          saveState();
+          renderCatalog();
+          showToast(`Foto untuk "${item.name}" berhasil dipasang.`);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
     }
 
-    function openSettingModal() {
-      document.getElementById('wa-number-input').value = state.waNumber;
-      document.getElementById('csv-url-input').value = state.csvUrl;
-      document.getElementById('setting-modal').classList.add('open');
+    function saveSettings() {
+      state.waNumber = document.getElementById('wa-number-input').value.trim() || '6281234567890';
+      saveState();
+      closeModal('setting-modal');
+      showToast('Nomor WhatsApp admin disimpan.');
+    }
+
+    function resetDefaultCatalog() {
+      state.items = DEFAULT_ITEMS.map(x => ({ ...x }));
+      state.cart = {};
+      saveState();
+      renderCategories();
+      renderCatalog();
+      showToast('Katalog dikembalikan ke data bawaan.');
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
 
-    function parseSimpleCSV(text) {
-      const rows = text.trim().split(/\r?\n/).filter(Boolean);
-      if (rows.length < 2) return [];
-      const headers = rows[0].split(',').map(h => h.replace(/^"|"$/g, '').trim().toLowerCase());
-      return rows.slice(1).map((line, idx) => {
-        const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
-        const obj = {};
-        headers.forEach((h, i) => { obj[h] = cols[i] || ''; });
-        return {
-          id: obj.id || (idx + 1),
-          code: obj.kode || '',
-          name: obj.nama || `Barang ${idx + 1}`,
-          category: obj.kategori || 'Umum',
-          price: Number(obj.harga) || 0,
-          stock: Number(obj.stok) || 0
-        };
-      }).filter(x => x.name && x.price > 0);
-    }
-
-    async function saveSettingsAndSync() {
-      state.waNumber = document.getElementById('wa-number-input').value.trim() || '6281234567890';
-      state.csvUrl = document.getElementById('csv-url-input').value.trim();
-
-      if (state.csvUrl) {
-        try {
-          const res = await fetch(state.csvUrl);
-          const csvText = await res.text();
-          const parsed = parseSimpleCSV(csvText);
-          if (parsed.length > 0) {
-            state.items = parsed;
-            alert('Katalog berhasil diperbarui dari Google Sheets CSV (' + parsed.length + ' barang).');
-          } else {
-            alert('CSV terbaca namun tidak ada baris barang valid.');
-          }
-        } catch {
-          alert('Gagal memuat CSV. Pastikan link sudah di-Publish to web sebagai CSV.');
-        }
-      } else {
-        alert('Nomor WhatsApp berhasil disimpan.');
-      }
-
-      saveState();
-      closeModal('setting-modal');
-      renderCategories();
-      renderCatalog();
-    }
-
-    function resetDefaultCatalog() {
-      state.items = [...DEFAULT_ITEMS];
-      state.csvUrl = '';
-      saveState();
-      document.getElementById('csv-url-input').value = '';
-      renderCategories();
-      renderCatalog();
-      alert('Katalog dikembalikan ke data bawaan.');
-    }
-
     loadState();
+    ensureDefaultPinHash();
     renderCategories();
     renderCatalog();
   </script>
