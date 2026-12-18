@@ -779,6 +779,38 @@
         console.error('Gagal menyimpan state:', err);
       }
     }
+
+    async function autoLoadPublishedCatalog() {
+      try {
+        const res = await fetch('./brajagift_katalog_dengan_foto.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const products = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
+        if (products.length === 0) return;
+
+        state.items = products.map((p, idx) => {
+          const name = p.name || p.nama || `Barang ${idx + 1}`;
+          return {
+            id: p.id || (idx + 1),
+            code: String(p.code || p.kode || '').trim(),
+            name,
+            category: p.category || p.kategori || 'Umum',
+            price: Number(p.price ?? p.harga ?? 0) || 0,
+            oldPrice: Number(p.oldPrice ?? 0) || 0,
+            stock: Number(p.stock ?? p.stok ?? 0) || 0,
+            photo: p.photo || makePlaceholderSvg(name, '#173573', '#0b1936')
+          };
+        });
+        if (data.exportedAt) {
+          state.lastSyncAt = new Date(data.exportedAt).toLocaleString('id-ID') + ' (Online)';
+        }
+        saveState();
+        renderCategories();
+        renderCatalog();
+      } catch (err) {
+        // Offline atau file belum diunggah ke hosting — tetap gunakan data lokal
+      }
+    }
     function parseCsvLine(line) {
       const result = [];
       let cur = '';
@@ -1288,6 +1320,7 @@
     ensureDefaultPinHash();
     renderCategories();
     renderCatalog();
+    autoLoadPublishedCatalog();
   </script>
 </body>
 </html>
