@@ -3,1523 +3,771 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brajagift — Koperasi Brajamusti Korpasgat</title>
-  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#ee4d2d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Brajagift" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Brajagift — Koperasi Brajamusti Korpasgat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
   <style>
-    :root {
-      --bg-dark: #f5f5f5;
-      --bg-card: #ffffff;
-      --bg-panel: #ffffff;
-      --blue: #1d4ed8;
-      --orange: #ee4d2d;
-      --orange-bright: #ff6b4a;
-      --success: #10b981;
-      --text: #222222;
-      --muted: #757575;
-      --border: #e5e7eb;
-    }
-
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      background: var(--bg-dark);
-      min-height: 100vh;
-      padding-bottom: 98px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: linear-gradient(135deg, #ee4d2d 0%, #ff7337 100%);
-      border-bottom: 2px solid #d73211;
-      padding: 11px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 2px 10px rgba(238, 77, 45, 0.28);
-      color: #ffffff;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      color: #ffffff;
-    }
-
-    header small {
-      display: block;
-      font-size: 0.72rem;
-      color: #ffedd5;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      color: #fff;
-    }
-
-    .btn-orange { background: linear-gradient(135deg, var(--orange-bright), #ea580c); }
-    .btn-blue { background: linear-gradient(135deg, #2563eb, var(--blue)); }
-    .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
-    .btn-secondary { background: #334155; }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(120deg, #ee4d2d, #ff7337);
-      border: 1px solid #f97316;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      box-shadow: 0 3px 10px rgba(238, 77, 45, 0.18);
-    }
-
-    .hero-banner strong { display: block; font-size: 0.95rem; color: #fff; }
-    .hero-banner span { font-size: 0.78rem; color: #ffedd5; }
-
-    .promo-tag {
-      background: #fff;
-      color: #ee4d2d;
-      font-weight: 900;
-      font-size: 0.72rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .search-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: #222222;
-      font-size: 0.92rem;
-    }
-
-    .cat-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-
-    .cat-chip {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      color: #333333;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .cat-chip.active {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #fff;
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 11px;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 8px;
-      }
-      .catalog-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .item-thumb-wrap {
-        aspect-ratio: 1 / 1;
-      }
-      .item-body {
-        padding: 8px;
-        gap: 6px;
-      }
-      .item-name {
-        font-size: 0.82rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .item-price {
-        font-size: 0.9rem;
-      }
-      .qty-btn {
-        width: 28px;
-        height: 28px;
-      }
-    }
-
-    .item-card {
-      background: #ffffff;
-      border: 1px solid #ececec;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-
-    .item-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #f9fafb;
-      border-bottom: 1px solid #f0f0f0;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .item-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge-discount {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-
-    .item-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .item-cat { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; color: #ee4d2d; }
-    .item-name { font-weight: 700; font-size: 0.9rem; line-height: 1.25; margin-top: 2px; cursor: pointer; color: #222222; }
-    .item-stock { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
-    .price-strike { font-size: 0.74rem; color: #9ca3af; text-decoration: line-through; }
-    .item-price { color: #ee4d2d; font-weight: 900; font-size: 0.96rem; }
-
-    .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .qty-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      background: #f3f4f6;
-      color: #222222;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .sticky-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: #ffffff;
-      border-top: 2px solid var(--orange);
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      z-index: 50;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 90;
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-card {
-      background: #ffffff;
-      color: #222222;
-      border: 1px solid var(--orange);
-      border-radius: 14px;
-      padding: 16px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    }
-
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.8rem; color: #374151; margin-bottom: 4px; font-weight: 700; }
-
-    .cart-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      border-bottom: 1px solid #e5e7eb;
-      font-size: 0.86rem;
-    }
-
-    .cart-mini-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    #toast-msg {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #222222;
-      color: #ffffff;
-      border: 1.5px solid var(--orange);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      z-index: 9999;
-      display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-      max-width: 92vw;
-      text-align: center;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #f5f5f5; color: #1f2937; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <div id="toast-msg"></div>
-
-  <header>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <svg viewBox="0 0 120 132" width="38" height="42" xmlns="http://www.w3.org/2000/svg" aria-label="Logo 466 Brajamusti" style="flex-shrink:0; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35));">
-        <defs>
-          <linearGradient id="shieldNavyHdr" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#223663"/>
-            <stop offset="55%" stop-color="#132142"/>
-            <stop offset="100%" stop-color="#091124"/>
-          </linearGradient>
-          <linearGradient id="goldGradHdr" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fde047"/>
-            <stop offset="50%" stop-color="#eab308"/>
-            <stop offset="100%" stop-color="#a16207"/>
-          </linearGradient>
-        </defs>
-        <path d="M12 22 Q60 4 108 22 L104 68 Q98 104 60 126 Q22 104 16 68 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-        <path d="M18 26 Q60 10 102 26 L98 66 Q93 99 60 119 Q27 99 22 66 Z" fill="url(#shieldNavyHdr)" stroke="#0f172a" stroke-width="1.5"/>
-        <text x="60" y="44" text-anchor="middle" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.8" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="21" letter-spacing="1">466</text>
-        <path d="M51 79 C36 77 27 65 29 48 C34 57 41 62 50 64 C37 64 32 59 31 54 C36 63 43 67 51 69 C39 69 34 66 33 61 C38 69 44 73 51 74 Z" fill="url(#goldGradHdr)" stroke="#713f12" stroke-width="0.8"/>
-        <path d="M69 79 C84 77 93 65 91 48 C86 57 79 62 70 64 C83 64 88 59 89 54 C84 63 77 67 69 69 C81 69 86 66 87 61 C82 69 76 73 69 74 Z" fill="url(#goldGradHdr)" stroke="#713f12" stroke-width="0.8"/>
-        <rect x="53" y="64" width="14" height="17" rx="2.5" fill="url(#goldGradHdr)" stroke="#713f12" stroke-width="0.9"/>
-        <rect x="51" y="53" width="18" height="13" rx="4" fill="url(#goldGradHdr)" stroke="#713f12" stroke-width="0.9"/>
-        <line x1="55.5" y1="53" x2="55.5" y2="61" stroke="#713f12" stroke-width="1"/>
-        <line x1="60" y1="53" x2="60" y2="61" stroke="#713f12" stroke-width="1"/>
-        <line x1="64.5" y1="53" x2="64.5" y2="61" stroke="#713f12" stroke-width="1"/>
-        <path d="M51 60 L66 60 L66 64 L51 64 Z" fill="#facc15" stroke="#713f12" stroke-width="0.8"/>
-        <path d="M21 89 L29 85 L29 95 L21 93 L25 91 Z" fill="#ca8a04" stroke="#713f12" stroke-width="0.7"/>
-        <path d="M99 89 L91 85 L91 95 L99 93 L95 91 Z" fill="#ca8a04" stroke="#713f12" stroke-width="0.7"/>
-        <path d="M27 86 Q60 80 93 86 L91 95 Q60 89 29 95 Z" fill="url(#goldGradHdr)" stroke="#713f12" stroke-width="0.9"/>
-        <text x="60" y="91.5" text-anchor="middle" fill="#111827" font-family="Arial, sans-serif" font-weight="900" font-size="8.2" letter-spacing="0.6">BRAJAMUSTI</text>
-      </svg>
-      <div>
-        <h1>Brajagift</h1>
-        <small>Koperasi Brajamusti Korpasgat</small>
+<body class="pb-28">
+  <!-- Header -->
+  <header class="bg-[#ee4d2d] text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-5xl mx-auto px-3 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-9 h-9">
+            <path d="M12 14 Q32 4 52 14 L49 36 Q46 52 32 60 Q18 52 15 36 Z" fill="#132142" stroke="#fff" stroke-width="3"/>
+            <text x="32" y="30" text-anchor="middle" fill="#ef4444" font-family="Arial Black, sans-serif" font-weight="900" font-size="14">466</text>
+            <rect x="16" y="36" width="32" height="9" rx="2" fill="#eab308"/>
+            <text x="32" y="43" text-anchor="middle" fill="#111827" font-family="Arial, sans-serif" font-weight="900" font-size="5">BRAJAMUSTI</text>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="font-extrabold text-base leading-tight tracking-wide">BRAJAGIFT</h1>
+          <p class="text-[11px] text-orange-100 truncate">Koperasi Brajamusti Korpasgat</p>
+        </div>
       </div>
+      <button onclick="openAdminGate()" class="shrink-0 bg-[#1e3a8a] hover:bg-[#1e40af] text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition">
+        Atur WA / Sync
+      </button>
     </div>
-    <button class="btn btn-blue" onclick="openSettingModal()">Atur WA / Sync</button>
   </header>
 
-  <div class="container">
-    <div class="hero-banner">
+  <main class="max-w-5xl mx-auto px-3 pt-3 space-y-3">
+    <!-- Banner Promo -->
+    <div id="promoBanner" class="bg-gradient-to-r from-[#ee4d2d] to-[#f97316] text-white rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
       <div>
-        <strong>Belanja Kebutuhan Satuan &amp; Anggota Lebih Praktis</strong>
-        <span>Pilih barang lalu kirim pesanan langsung ke WhatsApp Admin Koperasi</span>
+        <div class="font-extrabold text-sm sm:text-base">Belanja Kebutuhan Satuan &amp; Anggota</div>
+        <div class="text-xs text-orange-100">Pilih barang lalu kirim pesanan langsung ke WhatsApp Koperasi.</div>
       </div>
-      <span class="promo-tag" id="promo-tag-el" style="display:none;"></span>
+      <span id="promoTagBadge" class="hidden bg-white text-[#ee4d2d] text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm"></span>
     </div>
 
-    <div class="search-box">
-      <input type="text" id="search-input" placeholder="Cari barang koperasi..." oninput="renderCatalog()">
-      <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+    <!-- Search -->
+    <div class="flex gap-2">
+      <input id="searchInput" type="text" placeholder="Cari barang koperasi..." oninput="renderGrid()" class="flex-1 bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#ee4d2d]" />
+      <button onclick="resetFilters()" class="bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold px-4 rounded-xl shadow-sm">Reset</button>
     </div>
 
-    <div class="cat-bar" id="category-bar"></div>
-    <div class="catalog-grid" id="catalog-grid"></div>
-  </div>
+    <!-- Kategori -->
+    <div id="categoryBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-  <div class="sticky-bar">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="width:40px; height:40px; border-radius:10px; background:rgba(238,77,45,0.12); display:grid; place-items:center; flex-shrink:0;" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ee4d2d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-      </div>
-      <div>
-        <div style="font-size:0.75rem; color:var(--muted);">Keranjang: <strong id="bar-count">0 item</strong></div>
-        <div style="font-size:1.05rem; font-weight:900; color:#ee4d2d;" id="bar-total">Rp 0</div>
-      </div>
-    </div>
-    <button class="btn btn-orange" style="padding:10px 16px;" onclick="openCheckoutModal()">Lihat Pesanan &amp; Kirim WA</button>
-  </div>
+    <!-- Status Sync -->
+    <div id="publicSyncStatus" class="text-[11px] text-gray-500 px-1"></div>
 
-  <!-- MODAL DETAIL BARANG -->
-  <div class="modal" id="detail-modal">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;" id="detail-title">Detail Barang</h3>
-        <button class="btn btn-secondary" onclick="closeModal('detail-modal')">Tutup</button>
+    <!-- Grid Produk -->
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+  </main>
+
+  <!-- Bar Keranjang Bawah -->
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 shadow-lg z-30">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#ee4d2d] flex items-center justify-center font-bold text-lg">🛒</div>
+        <div>
+          <div class="text-[11px] text-gray-500">Keranjang: <span id="cartCount">0</span> item</div>
+          <div id="cartTotal" class="font-extrabold text-[#ee4d2d] text-base leading-tight">Rp 0</div>
+        </div>
       </div>
-      <img id="detail-img" src="" alt="" style="width:100%; max-height:220px; object-fit:cover; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
-      <div id="detail-meta" style="font-size:0.82rem; color:#93c5fd; margin-bottom:6px;"></div>
-      <div id="detail-price" style="font-size:1.1rem; font-weight:900; color:#fbbf24; margin-bottom:12px;"></div>
-      <button id="detail-add-btn" class="btn btn-orange" style="width:100%; padding:11px;">+ Tambah ke Keranjang</button>
+      <button onclick="openCheckoutModal()" class="bg-[#ee4d2d] hover:bg-[#d73211] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow transition">
+        Lihat Pesanan &amp; WA
+      </button>
     </div>
   </div>
 
-  <!-- MODAL KERANJANG & CHECKOUT WHATSAPP -->
-  <div class="modal" id="checkout-modal">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">Pesanan Anggota (Brajagift)</h3>
-        <button class="btn btn-secondary" onclick="closeModal('checkout-modal')">Tutup</button>
+  <!-- Modal Checkout -->
+  <div id="checkoutModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h2 class="font-extrabold text-base">Ringkasan Pesanan</h2>
+        <button onclick="closeModal('checkoutModal')" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg">Tutup</button>
       </div>
-
-      <div id="cart-list"></div>
-
-      <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.05rem; margin:12px 0; color:#fbbf24;">
-        <span>Total Pesanan</span>
-        <span id="modal-total">Rp 0</span>
+      <div id="checkoutList" class="space-y-2 text-sm"></div>
+      <div class="flex justify-between font-extrabold text-base border-t pt-2">
+        <span>Total</span>
+        <span id="checkoutTotal" class="text-[#ee4d2d]">Rp 0</span>
       </div>
-
-      <div class="form-group">
-        <label>Pangkat / Nama Anggota *</label>
-        <input type="text" id="buyer-name" placeholder="Contoh: Serka Budi Santoso">
-      </div>
-      <div class="form-group">
-        <label>Satuan / Bagian / Ruangan</label>
-        <input type="text" id="buyer-unit" placeholder="Contoh: Slog / Denma / Gupus">
-      </div>
-      <div class="form-group">
-        <label>Metode Pengambilan</label>
-        <select id="pickup-method">
+      <div class="space-y-2 pt-1 text-sm">
+        <input id="buyerName" type="text" placeholder="Pangkat / Nama Anggota (wajib)" class="w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#ee4d2d]" />
+        <input id="buyerUnit" type="text" placeholder="Satuan / Bagian / Ruangan" class="w-full border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#ee4d2d]" />
+        <select id="deliveryMethod" class="w-full border rounded-xl px-3 py-2 bg-white">
           <option value="Ambil di Koperasi">Ambil di Koperasi</option>
           <option value="Antar ke Ruangan / Satuan">Antar ke Ruangan / Satuan</option>
           <option value="Antar ke Rumah">Antar ke Rumah</option>
         </select>
-      </div>
-      <div class="form-group">
-        <label>Metode Pembayaran</label>
-        <select id="pay-method">
-          <option value="Tunai">Tunai / Cash</option>
+        <select id="paymentMethod" class="w-full border rounded-xl px-3 py-2 bg-white">
+          <option value="Tunai / Cash">Tunai / Cash</option>
           <option value="Kasbon / Tagihan Anggota">Kasbon / Tagihan Anggota</option>
         </select>
+        <textarea id="buyerNote" rows="2" placeholder="Catatan tambahan (opsional)" class="w-full border rounded-xl px-3 py-2"></textarea>
       </div>
-      <div class="form-group">
-        <label>Catatan Tambahan</label>
-        <input type="text" id="buyer-note" placeholder="Opsional...">
-      </div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-success" style="flex:1; padding:11px;" onclick="sendOrderWhatsApp()">Kirim Pesanan ke WhatsApp</button>
-        <button class="btn btn-secondary" onclick="clearCart()">Kosongkan</button>
-      </div>
-
-      <div id="wa-fallback-box" style="display:none; margin-top:10px; padding:10px; border-radius:9px; border:1px solid var(--border); background:#081224;">
-        <div style="font-size:0.78rem; color:#fde68a; margin-bottom:8px;">Jika WhatsApp tidak terbuka otomatis, gunakan tombol di bawah:</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="flex:1; text-align:center; text-decoration:none;">Buka Link WA</a>
-          <button class="btn btn-blue" onclick="copyOrderMessage()">Salin Pesan</button>
-        </div>
+      <button onclick="sendWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow">
+        Kirim Pesanan ke WhatsApp
+      </button>
+      <div class="flex gap-2">
+        <button onclick="copyOrderText()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-xs py-2 rounded-xl">Salin Pesan</button>
+        <button onclick="clearCart()" class="flex-1 bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-xs py-2 rounded-xl">Kosongkan</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL LOGIN ADMIN -->
-  <div class="modal" id="admin-login-modal">
-    <div class="modal-card" style="max-width:360px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">Login Admin Brajagift</h3>
-        <button class="btn btn-secondary" onclick="closeModal('admin-login-modal')">Tutup</button>
+  <!-- Modal PIN Admin -->
+  <div id="pinModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-xs p-5 space-y-3 shadow-2xl text-center">
+      <h2 class="font-extrabold text-base text-[#1d4ed8]">Login Admin</h2>
+      <p class="text-xs text-gray-500">Masukkan PIN Admin (standar: 2604)</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" class="w-full text-center tracking-widest text-lg border rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]" />
+      <p id="pinError" class="text-xs text-red-600 hidden"></p>
+      <div class="flex gap-2">
+        <button onclick="closeModal('pinModal')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-xs font-bold py-2.5 rounded-xl">Batal</button>
+        <button onclick="verifyPin()" class="flex-1 bg-[#1d4ed8] hover:bg-blue-800 text-white text-xs font-bold py-2.5 rounded-xl">Masuk</button>
       </div>
-      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">Masukkan PIN Admin untuk membuka pengaturan WA &amp; sinkronisasi. (PIN demo: <strong style="color:#fde68a;">2604</strong>)</div>
-      <div class="form-group">
-        <label>PIN Admin</label>
-        <input type="password" id="admin-pin-input" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') verifyAdminPin()">
-      </div>
-      <div id="admin-lockout-msg" style="font-size:0.78rem; color:#fca5a5; margin-bottom:8px;"></div>
-      <button class="btn btn-orange" style="width:100%; padding:10px;" onclick="verifyAdminPin()">Masuk Pengaturan Admin</button>
     </div>
   </div>
 
-  <!-- MODAL PENGATURAN WA, SYNC .DB & FOTO -->
-  <div class="modal" id="setting-modal">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-        <h3 style="margin:0;">Pengaturan Brajagift</h3>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-secondary" onclick="lockAdminSession()">Kunci Admin</button>
-          <button class="btn btn-secondary" onclick="closeModal('setting-modal')">Tutup</button>
-        </div>
+  <!-- Modal Admin Atur WA / Sync -->
+  <div id="adminModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-4 space-y-4 shadow-2xl border-2 border-[#ee4d2d]">
+      <div class="flex items-center justify-between border-b pb-2 sticky top-0 bg-white z-10">
+        <h2 class="font-extrabold text-base">Atur WA / Sync (Admin)</h2>
+        <button onclick="closeModal('adminModal')" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg">Tutup</button>
       </div>
 
-      <div class="form-group">
-        <label>Nomor WhatsApp Admin Koperasi (format 628...)</label>
-        <input type="text" id="wa-number-input" placeholder="6281234567890">
+      <!-- Pengaturan Dasar -->
+      <div class="space-y-2 text-xs">
+        <label class="font-bold text-gray-700 block">Nomor WhatsApp Admin (tanpa +)</label>
+        <input id="waInput" type="text" class="w-full border rounded-xl px-3 py-2 text-sm" placeholder="6281234567890" />
+        <label class="font-bold text-gray-700 block">Teks Label Banner Promo (kosongkan untuk sembunyikan)</label>
+        <input id="promoTagInput" type="text" class="w-full border rounded-xl px-3 py-2 text-sm" placeholder="Contoh: Buka Setiap Hari" />
+        <button onclick="saveBasicSettings()" class="w-full bg-[#ee4d2d] hover:bg-[#d73211] text-white font-bold py-2.5 rounded-xl text-sm shadow">Simpan Pengaturan</button>
       </div>
 
-      <div class="form-group">
-        <label>Teks Label Banner Promo (kosongkan untuk menyembunyikan)</label>
-        <input type="text" id="promo-tag-input" placeholder="Contoh: Promo Minggu Ini / Buka Setiap Hari">
+      <!-- Sinkronisasi Google Sheets -->
+      <div class="space-y-2 text-xs border-t pt-3">
+        <h3 class="font-bold text-[#1d4ed8] text-sm">Sinkronisasi Google Sheets (Otomatis)</h3>
+        <label class="font-semibold text-gray-700 block">Link Google Sheets</label>
+        <input id="gsheetUrlInput" type="text" class="w-full border rounded-xl px-3 py-2 text-xs" />
+        <label class="font-semibold text-gray-700 block">Link Web App Apps Script (untuk Simpan Foto &amp; PIN ke GSheet)</label>
+        <input id="gscriptUrlInput" type="text" class="w-full border rounded-xl px-3 py-2 text-xs" />
+        <button onclick="syncFromGoogleSheet(true)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm shadow">
+          Tarik Data dari Google Sheets Sekarang
+        </button>
+        <button onclick="pushAllItemsToGoogleSheet()" class="w-full bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl text-sm shadow">
+          Kirim Semua Barang ke Google Sheets
+        </button>
+        <p class="text-[11px] text-gray-500">Pastikan Google Sheets di-set <b>Siapa saja yang memiliki link dapat melihat</b>. Kolom: code, name, category, price, oldPrice, stock, photo.</p>
       </div>
 
-      <div class="form-group">
-        <label>Jembatan via Backup Kasir (.DB / .JSON / .CSV)</label>
-        <button class="btn btn-blue" style="width:100%; padding:10px; margin-bottom:6px;" onclick="document.getElementById('db-backup-input').click()">Import Backup Kasir (.DB / .JSON / .CSV)</button>
-        <input type="file" id="db-backup-input" accept=".db,.json,.csv" onchange="importFromKasirDB(event)" style="display:none;">
-        <div id="last-sync-info" style="font-size:0.74rem; color:#93c5fd;">Belum pernah sinkronisasi offline.</div>
-      </div>
-
-      <div class="form-group">
-        <label>Mode Sinkronisasi Harga &amp; Stok</label>
-        <select id="sync-mode-select">
-          <option value="replace" selected>Ganti Semua Katalog dari File Kasir</option>
-          <option value="merge">Gabung &amp; Update (Pertahankan Barang Lain)</option>
+      <!-- Jembatan Backup Kasir -->
+      <div class="space-y-2 text-xs border-t pt-3">
+        <h3 class="font-bold text-[#1d4ed8] text-sm">Jembatan via Backup Kasir (.DB / .JSON / .CSV)</h3>
+        <label class="block w-full text-center bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl text-sm shadow cursor-pointer">
+          Import Backup Kasir (.DB / .JSON / .CSV)
+          <input id="backupFileInput" type="file" accept=".db,.json,.csv,.txt" class="hidden" onchange="handleFileImport(event)" />
+        </label>
+        <p id="adminSyncInfo" class="text-[11px] text-blue-600">Belum pernah sinkronisasi offline.</p>
+        <label class="font-semibold text-gray-700 block">Mode Sinkronisasi Harga &amp; Stok</label>
+        <select id="syncModeSelect" class="w-full border rounded-xl px-3 py-2 text-xs bg-white">
+          <option value="replace">Ganti Semua Katalog dari File Kasir</option>
+          <option value="merge">Gabung &amp; Update Barang</option>
         </select>
+        <div class="flex gap-2">
+          <button onclick="exportJSON()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl">Ekspor .JSON (Kasir)</button>
+          <button onclick="exportCSV()" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 rounded-xl">Ekspor .CSV (Excel)</button>
+        </div>
+        <button onclick="exportCatalogWithPhotos()" class="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold py-2.5 rounded-xl shadow">Ekspor Katalog + Foto (.JSON)</button>
       </div>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <button class="btn btn-success" style="flex:1;" onclick="exportCatalogJSON()">Ekspor .JSON (Kasir)</button>
-        <button class="btn btn-secondary" style="flex:1;" onclick="exportCatalogCSV()">Ekspor .CSV (Excel)</button>
-      </div>
-      <button class="btn btn-orange" style="width:100%; margin-bottom:8px;" onclick="exportCatalogWithPhotosJSON()">Ekspor Katalog + Foto (.JSON)</button>
-      <button class="btn btn-blue" style="width:100%; margin-bottom:10px;" onclick="syncFromLocalKasirStorage()">Sinkron Langsung dari Kasir (Browser Ini)</button>
-
-      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-      <div style="font-size:0.84rem; font-weight:800; color:#fed7aa; margin-bottom:8px;">Pasang Foto dari HP / Galeri</div>
-      <div class="form-group">
-        <label>Pilih Barang</label>
-        <select id="photo-item-select"></select>
-      </div>
-      <div class="form-group">
-        <label>Pilih Foto (Otomatis dikompres)</label>
-        <input type="file" id="photo-file-input" accept="image/*" onchange="handlePhotoUpload(event)">
+      <!-- Pasang Foto -->
+      <div class="space-y-2 text-xs border-t pt-3">
+        <h3 class="font-bold text-[#1d4ed8] text-sm">Pasang Foto dari HP / Galeri</h3>
+        <label class="font-semibold text-gray-700 block">Pilih Barang</label>
+        <select id="photoItemSelect" class="w-full border rounded-xl px-3 py-2 bg-white"></select>
+        <label class="font-semibold text-gray-700 block">Pilih Foto (Otomatis dikompres)</label>
+        <input id="photoFileInput" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full text-xs border rounded-xl p-1.5" />
       </div>
 
-      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-      <div style="font-size:0.84rem; font-weight:800; color:#fed7aa; margin-bottom:8px;">Atur Diskon / Harga Coret (HEMAT %)</div>
-      <div class="form-group">
-        <label>Pilih Barang</label>
-        <select id="discount-item-select" onchange="loadDiscountItemFields()"></select>
-      </div>
-      <div id="discount-current-price" style="font-size:0.78rem; color:#93c5fd; margin-bottom:8px;">Harga jual saat ini: -</div>
-      <div class="form-group">
-        <label>Harga Coret / Lama (isi 0 untuk hapus diskon)</label>
-        <input type="number" id="discount-old-price-input" min="0" placeholder="Contoh: 72000">
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-        <button class="btn btn-orange" style="flex:1;" onclick="saveItemDiscount()">Simpan Diskon</button>
-        <button class="btn btn-secondary" onclick="clearItemDiscount()">Hapus Diskon</button>
+      <!-- Atur Diskon -->
+      <div class="space-y-2 text-xs border-t pt-3">
+        <h3 class="font-bold text-[#1d4ed8] text-sm">Atur Diskon / Harga Coret (HEMAT %)</h3>
+        <label class="font-semibold text-gray-700 block">Pilih Barang</label>
+        <select id="discItemSelect" onchange="updateDiscInfo()" class="w-full border rounded-xl px-3 py-2 bg-white"></select>
+        <p id="discCurrentPrice" class="text-[11px] text-[#1d4ed8] font-semibold">Harga jual saat ini: -</p>
+        <input id="discOldPriceInput" type="number" placeholder="Harga Coret / Lama (harus > harga jual)" class="w-full border rounded-xl px-3 py-2" />
+        <div class="flex gap-2">
+          <button onclick="saveItemDiscount()" class="flex-1 bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold py-2 rounded-xl">Simpan Diskon</button>
+          <button onclick="clearItemDiscount()" class="flex-1 bg-red-50 hover:bg-red-100 text-red-600 font-bold py-2 rounded-xl">Hapus Diskon</button>
+        </div>
       </div>
 
-      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-      <div style="font-size:0.84rem; font-weight:800; color:#fed7aa; margin-bottom:8px;">Ganti PIN Admin (4–8 digit)</div>
-      <div class="form-group">
-        <input type="password" id="new-admin-pin-input" placeholder="PIN baru (4–8 digit angka)">
-      </div>
-      <div class="form-group">
-        <input type="password" id="confirm-admin-pin-input" placeholder="Konfirmasi PIN baru">
-      </div>
-      <button class="btn btn-secondary" style="width:100%; margin-bottom:10px;" onclick="changeAdminPin()">Simpan PIN Baru</button>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-        <button class="btn btn-blue" style="flex:1;" onclick="saveSettings()">Simpan Pengaturan</button>
-        <button class="btn btn-secondary" onclick="resetDefaultCatalog()">Katalog Bawaan</button>
+      <!-- Ganti PIN Admin -->
+      <div class="space-y-2 text-xs border-t pt-3">
+        <h3 class="font-bold text-[#1d4ed8] text-sm">Ganti PIN Admin (4–8 digit)</h3>
+        <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN Baru" class="w-full border rounded-xl px-3 py-2" />
+        <input id="confirmPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Ulangi PIN Baru" class="w-full border rounded-xl px-3 py-2" />
+        <button onclick="changeAdminPin()" class="w-full bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold py-2 rounded-xl">Simpan PIN Baru</button>
       </div>
     </div>
   </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl z-[60] max-w-[90vw] text-center"></div>
 
   <script>
-    const CONFIG_KEY = 'brajagift_korpasgat_preview_v1';
-    const KASIR_STORAGE_KEY = 'brajamusti_korpasgat_pos_db_v2';
-    const ADMIN_AUTH_KEY = 'brajagift_admin_auth_v1';
-    const DEFAULT_ADMIN_PIN = '2604';
-    const MAX_PIN_ATTEMPTS = 3;
-    const LOCKOUT_MS = 30000;
-
-    function makePlaceholderSvg(label, bg1, bg2) {
-      const safe = String(label || 'Barang').slice(0, 18);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bg1}"/>
-            <stop offset="100%" stop-color="${bg2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="320" height="240" fill="url(#g)"/>
-        <circle cx="160" cy="96" r="42" fill="rgba(255,255,255,0.14)"/>
-        <rect x="134" y="76" width="52" height="40" rx="8" fill="#fbbf24" opacity="0.9"/>
-        <text x="160" y="166" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="18">${safe.replace(/[<>&"]/g, '')}</text>
-        <text x="160" y="192" text-anchor="middle" fill="#fde68a" font-family="Arial,sans-serif" font-size="12">KOPERASI BRAJAMUSTI</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
+    const STORAGE_KEY = 'brajagift_state_v3';
+    const PIN_KEY = 'brajagift_admin_pin_hash';
+    const DEFAULT_PIN_HASH = simpleHash('2604');
+    const DEFAULT_GSHEET_URL = 'https://docs.google.com/spreadsheets/d/1BJ_13pv-gTnJp6zvzLryVrCt97qLzom89LWzUC1XnEU/edit?usp=sharing';
+    const DEFAULT_GSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybGD5YtxQr1U1w0_IASYIEwj6MfDpJ6-jzM-ZXVmTy8ct73fCS4DVOF3UWR-_xRQOO/exec';
 
     const DEFAULT_ITEMS = [
-      { id: 1, code: '8991001', name: 'Beras Premium 5kg', category: 'Sembako', price: 68000, oldPrice: 72000, stock: 25, photo: makePlaceholderSvg('Beras 5kg', '#173573', '#0b1936') },
-      { id: 2, code: '8991002', name: 'Minyak Goreng 1L', category: 'Sembako', price: 16500, oldPrice: 18000, stock: 40, photo: makePlaceholderSvg('Minyak 1L', '#9a3412', '#173573') },
-      { id: 3, code: '8991003', name: 'Gula Pasir 1kg', category: 'Sembako', price: 17500, oldPrice: 0, stock: 30, photo: makePlaceholderSvg('Gula 1kg', '#1e3a8a', '#0f172a') },
-      { id: 4, code: '8991004', name: 'Telur Ayam 1kg', category: 'Sembako', price: 28000, oldPrice: 0, stock: 15, photo: makePlaceholderSvg('Telur 1kg', '#7c2d12', '#1e293b') },
-      { id: 5, code: '8992001', name: 'Kopi Sachet (Renteng)', category: 'Minuman', price: 15000, oldPrice: 0, stock: 35, photo: makePlaceholderSvg('Kopi Renteng', '#1d4ed8', '#091124') },
-      { id: 6, code: '8992002', name: 'Air Mineral Dus', category: 'Minuman', price: 42000, oldPrice: 45000, stock: 20, photo: makePlaceholderSvg('Air Dus', '#0369a1', '#0f172a') },
-      { id: 7, code: '8993001', name: 'Sabun Mandi Cair', category: 'Kebutuhan Harian', price: 22000, oldPrice: 0, stock: 18, photo: makePlaceholderSvg('Sabun Cair', '#b45309', '#172554') }
+      { code: '8991001', name: 'Beras Premium 5kg', category: 'Sembako', price: 68000, oldPrice: 72000, stock: 25, photo: '' },
+      { code: '8991002', name: 'Minyak Goreng 1L', category: 'Sembako', price: 17000, oldPrice: 18500, stock: 40, photo: '' },
+      { code: '8991003', name: 'Gula Pasir 1kg', category: 'Sembako', price: 17500, oldPrice: 0, stock: 30, photo: '' },
+      { code: '8991004', name: 'Telur Ayam 1kg', category: 'Sembako', price: 28000, oldPrice: 30000, stock: 15, photo: '' },
+      { code: 'BRG05', name: 'Kopi Sachet (Renteng)', category: 'Minuman', price: 15000, oldPrice: 0, stock: 35, photo: '' },
+      { code: 'BRG06', name: 'Air Mineral Dus', category: 'Minuman', price: 26000, oldPrice: 28000, stock: 20, photo: '' },
+      { code: 'BRG07', name: 'Sabun Mandi Cair', category: 'Kebutuhan', price: 19000, oldPrice: 0, stock: 18, photo: '' }
     ];
 
     let state = {
       waNumber: '6281234567890',
       promoTag: '',
+      gsheetUrl: DEFAULT_GSHEET_URL,
+      gscriptUrl: DEFAULT_GSCRIPT_URL,
       items: DEFAULT_ITEMS.map(x => ({ ...x })),
       selectedCategory: 'Semua',
       cart: {},
       lastSyncAt: ''
     };
 
-    let adminAuth = {
-      pinHash: '',
-      failedAttempts: 0,
-      lockUntil: 0
-    };
-    let adminUnlockedSession = false;
-    let lastWaMessage = '';
+    let pinFailCount = 0;
+    let pinLockedUntil = 0;
     let toastTimer = null;
 
-    function showToast(msg) {
-      const el = document.getElementById('toast-msg');
-      if (!el) return;
-      el.innerText = msg;
-      el.style.display = 'block';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.style.display = 'none';
-      }, 3000);
+    function simpleHash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) h = ((h << 5) + h) + str.charCodeAt(i);
+      return 'h_' + (h >>> 0).toString(16);
     }
 
     function formatRp(n) {
-      return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+      return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
     }
 
-    function getItemPhoto(item) {
-      return item.photo || makePlaceholderSvg(item.name, '#173573', '#0b1936');
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function renderPromoTag() {
-      const el = document.getElementById('promo-tag-el');
-      if (!el) return;
-      const text = String(state.promoTag || '').trim();
-      if (text) {
-        el.innerText = text;
-        el.style.display = 'inline-block';
-      } else {
-        el.innerText = '';
-        el.style.display = 'none';
-      }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
-        if (saved.waNumber) state.waNumber = saved.waNumber;
-        if (typeof saved.promoTag === 'string') state.promoTag = saved.promoTag;
-        if (saved.lastSyncAt) state.lastSyncAt = saved.lastSyncAt;
-        if (Array.isArray(saved.items) && saved.items.length > 0) {
-          state.items = saved.items.map(it => ({
-            ...it,
-            photo: it.photo || makePlaceholderSvg(it.name, '#173573', '#0b1936')
-          }));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          state = { ...state, ...saved };
+          if (!state.gsheetUrl) state.gsheetUrl = DEFAULT_GSHEET_URL;
+          if (!state.gscriptUrl) state.gscriptUrl = DEFAULT_GSCRIPT_URL;
+          if (!Array.isArray(state.items) || !state.items.length) state.items = DEFAULT_ITEMS.map(x => ({ ...x }));
         }
-      } catch (err) {}
-      try {
-        const savedAuth = JSON.parse(localStorage.getItem(ADMIN_AUTH_KEY) || '{}');
-        if (savedAuth.pinHash) adminAuth.pinHash = savedAuth.pinHash;
-        if (typeof savedAuth.failedAttempts === 'number') adminAuth.failedAttempts = savedAuth.failedAttempts;
-        if (typeof savedAuth.lockUntil === 'number') adminAuth.lockUntil = savedAuth.lockUntil;
-      } catch (err) {}
+      } catch (_) {}
     }
 
-    function saveAdminAuth() {
-      try {
-        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify(adminAuth));
-      } catch (err) {
-        console.error('Gagal menyimpan status admin:', err);
-      }
-    }
-
-    function fallbackHash(text) {
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      return 'fnv1a:' + (hash >>> 0).toString(16);
-    }
-
-    async function hashPin(pin) {
-      const payload = `brajagift-pin:${pin}`;
-      try {
-        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-          const data = new TextEncoder().encode(payload);
-          const digest = await window.crypto.subtle.digest('SHA-256', data);
-          const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-          return 'sha256:' + hex;
-        }
-      } catch (err) {
-        // Fallback if Web Crypto is unavailable
-      }
-      return fallbackHash(payload);
-    }
-
-    async function ensureDefaultPinHash() {
-      if (!adminAuth.pinHash) {
-        adminAuth.pinHash = await hashPin(DEFAULT_ADMIN_PIN);
-        saveAdminAuth();
-      }
-    }
-
-    function updateLockoutMessage() {
-      const msgEl = document.getElementById('admin-lockout-msg');
-      if (!msgEl) return;
-      const remainingMs = adminAuth.lockUntil - Date.now();
-      if (remainingMs > 0) {
-        const sec = Math.ceil(remainingMs / 1000);
-        msgEl.innerText = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sec} detik.`;
+    function renderPromoTag() {
+      const badge = document.getElementById('promoTagBadge');
+      if (state.promoTag && state.promoTag.trim()) {
+        badge.textContent = state.promoTag.trim();
+        badge.classList.remove('hidden');
       } else {
-        msgEl.innerText = '';
+        badge.classList.add('hidden');
       }
-    }
-
-    function openSettingModal() {
-      if (adminUnlockedSession) {
-        renderSettingModalContent();
-        return;
-      }
-      const loginModal = document.getElementById('admin-login-modal');
-      if (!loginModal) {
-        showToast('Modal login admin tidak ditemukan.');
-        return;
-      }
-      const pinInput = document.getElementById('admin-pin-input');
-      if (pinInput) pinInput.value = '';
-      updateLockoutMessage();
-      loginModal.classList.add('open');
-      setTimeout(() => pinInput && pinInput.focus(), 50);
-    }
-
-    function renderSettingModalContent() {
-      document.getElementById('wa-number-input').value = state.waNumber;
-      const promoInput = document.getElementById('promo-tag-input');
-      if (promoInput) promoInput.value = state.promoTag || '';
-      const sel = document.getElementById('photo-item-select');
-      const itemOptions = state.items.map(it => `<option value="${it.id}">${it.name}</option>`).join('');
-      sel.innerHTML = itemOptions;
-      const discSel = document.getElementById('discount-item-select');
-      if (discSel) {
-        discSel.innerHTML = itemOptions;
-        loadDiscountItemFields();
-      }
-      const syncInfo = document.getElementById('last-sync-info');
-      if (syncInfo) {
-        syncInfo.innerText = state.lastSyncAt
-          ? `Terakhir sinkron offline: ${state.lastSyncAt}`
-          : 'Belum pernah sinkronisasi offline.';
-      }
-      document.getElementById('new-admin-pin-input').value = '';
-      document.getElementById('confirm-admin-pin-input').value = '';
-      document.getElementById('setting-modal').classList.add('open');
-    }
-
-    function loadDiscountItemFields() {
-      const discSel = document.getElementById('discount-item-select');
-      const infoEl = document.getElementById('discount-current-price');
-      const oldInput = document.getElementById('discount-old-price-input');
-      if (!discSel || !infoEl || !oldInput) return;
-      const item = state.items.find(it => String(it.id) === String(discSel.value));
-      if (!item) {
-        infoEl.innerText = 'Harga jual saat ini: -';
-        oldInput.value = '';
-        return;
-      }
-      infoEl.innerText = `Harga jual saat ini: ${formatRp(item.price)}`;
-      oldInput.value = Number(item.oldPrice) > 0 ? Number(item.oldPrice) : '';
-    }
-
-    function saveItemDiscount() {
-      const discSel = document.getElementById('discount-item-select');
-      const oldInput = document.getElementById('discount-old-price-input');
-      if (!discSel || !oldInput) return;
-      const item = state.items.find(it => String(it.id) === String(discSel.value));
-      if (!item) return;
-
-      const nextOldPrice = Math.max(0, Number(oldInput.value) || 0);
-      if (nextOldPrice > 0 && nextOldPrice <= Number(item.price)) {
-        showToast('Harga coret harus lebih besar dari harga jual.');
-        return;
-      }
-
-      item.oldPrice = nextOldPrice;
-      saveState();
-      renderCatalog();
-      if (nextOldPrice > 0) {
-        const pct = Math.round(((nextOldPrice - item.price) / nextOldPrice) * 100);
-        showToast(`Diskon HEMAT ${pct}% dipasang pada "${item.name}".`);
-      } else {
-        showToast(`Diskon pada "${item.name}" dihapus.`);
-      }
-    }
-
-    function clearItemDiscount() {
-      const oldInput = document.getElementById('discount-old-price-input');
-      if (oldInput) oldInput.value = '0';
-      saveItemDiscount();
-    }
-
-    async function verifyAdminPin() {
-      const now = Date.now();
-      if (adminAuth.lockUntil > now) {
-        updateLockoutMessage();
-        showToast('Akses admin sedang dikunci sementara.');
-        return;
-      }
-
-      const pinInput = document.getElementById('admin-pin-input');
-      const enteredPin = (pinInput?.value || '').trim();
-      if (!enteredPin) {
-        showToast('Masukkan PIN admin terlebih dahulu.');
-        return;
-      }
-
-      await ensureDefaultPinHash();
-      const enteredHash = await hashPin(enteredPin);
-
-      if (enteredHash === adminAuth.pinHash) {
-        adminUnlockedSession = true;
-        adminAuth.failedAttempts = 0;
-        adminAuth.lockUntil = 0;
-        saveAdminAuth();
-        closeModal('admin-login-modal');
-        renderSettingModalContent();
-        showToast('Sesi Admin terbuka.');
-      } else {
-        adminAuth.failedAttempts += 1;
-        if (adminAuth.failedAttempts >= MAX_PIN_ATTEMPTS) {
-          adminAuth.lockUntil = Date.now() + LOCKOUT_MS;
-          adminAuth.failedAttempts = 0;
-          saveAdminAuth();
-          updateLockoutMessage();
-          showToast('PIN salah 3x. Dikunci 30 detik.');
-        } else {
-          saveAdminAuth();
-          const sisa = MAX_PIN_ATTEMPTS - adminAuth.failedAttempts;
-          document.getElementById('admin-lockout-msg').innerText = `PIN salah. Sisa percobaan: ${sisa}x.`;
-          showToast('PIN Admin tidak sesuai.');
-        }
-        if (pinInput) pinInput.value = '';
-      }
-    }
-
-    function lockAdminSession() {
-      adminUnlockedSession = false;
-      closeModal('setting-modal');
-      showToast('Sesi Admin dikunci.');
-    }
-
-    async function changeAdminPin() {
-      if (!adminUnlockedSession) {
-        showToast('Sesi Admin belum terbuka.');
-        return;
-      }
-      const nextPin = (document.getElementById('new-admin-pin-input').value || '').trim();
-      const confirmPin = (document.getElementById('confirm-admin-pin-input').value || '').trim();
-
-      if (!/^\d{4,8}$/.test(nextPin)) {
-        showToast('PIN baru harus 4–8 digit angka.');
-        return;
-      }
-      if (nextPin !== confirmPin) {
-        showToast('Konfirmasi PIN baru tidak sama.');
-        return;
-      }
-
-      adminAuth.pinHash = await hashPin(nextPin);
-      adminAuth.failedAttempts = 0;
-      adminAuth.lockUntil = 0;
-      saveAdminAuth();
-      document.getElementById('new-admin-pin-input').value = '';
-      document.getElementById('confirm-admin-pin-input').value = '';
-      showToast('PIN Admin berhasil diperbarui.');
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(CONFIG_KEY, JSON.stringify({
-          waNumber: state.waNumber,
-          promoTag: state.promoTag || '',
-          items: state.items,
-          lastSyncAt: state.lastSyncAt || ''
-        }));
-      } catch (err) {
-        console.error('Gagal menyimpan state:', err);
-      }
-    }
-
-    async function autoLoadPublishedCatalog() {
-      try {
-        const res = await fetch('./brajagift_katalog_dengan_foto.json?v=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const products = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
-        if (products.length === 0) return;
-
-        state.items = products.map((p, idx) => {
-          const name = p.name || p.nama || `Barang ${idx + 1}`;
-          return {
-            id: p.id || (idx + 1),
-            code: String(p.code || p.kode || '').trim(),
-            name,
-            category: p.category || p.kategori || 'Umum',
-            price: Number(p.price ?? p.harga ?? 0) || 0,
-            oldPrice: Number(p.oldPrice ?? 0) || 0,
-            stock: Number(p.stock ?? p.stok ?? 0) || 0,
-            photo: p.photo || makePlaceholderSvg(name, '#173573', '#0b1936')
-          };
-        });
-        if (data.exportedAt) {
-          state.lastSyncAt = new Date(data.exportedAt).toLocaleString('id-ID') + ' (Online)';
-        }
-        if (data.waNumber) {
-          state.waNumber = String(data.waNumber).trim();
-        }
-        if (typeof data.promoTag === 'string') {
-          state.promoTag = data.promoTag.trim();
-        }
-        if (data.adminPinHash) {
-          adminAuth.pinHash = String(data.adminPinHash);
-          adminAuth.failedAttempts = 0;
-          adminAuth.lockUntil = 0;
-          saveAdminAuth();
-        }
-        saveState();
-        renderPromoTag();
-        renderCategories();
-        renderCatalog();
-      } catch (err) {
-        // Offline atau file belum diunggah ke hosting — tetap gunakan data lokal
-      }
-    }
-    function parseCsvLine(line) {
-      const result = [];
-      let cur = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === ',' && !inQuotes) {
-          result.push(cur.trim());
-          cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      result.push(cur.trim());
-      return result;
-    }
-
-    function parseKasirFileContent(rawText, fileName) {
-      const text = String(rawText || '').trim();
-      if (!text) return [];
-      const isCsv = String(fileName || '').toLowerCase().endsWith('.csv') || (!text.startsWith('{') && !text.startsWith('['));
-
-      if (isCsv) {
-        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-        if (lines.length < 2) return [];
-        const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
-        const idxOf = (...keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
-        const iCode = idxOf('code', 'kode', 'barcode', 'sku');
-        const iName = idxOf('name', 'nama', 'barang', 'produk');
-        const iCat = idxOf('category', 'kategori');
-        const iPrice = idxOf('price', 'harga');
-        const iOld = idxOf('oldprice', 'harga_lama', 'coret');
-        const iStock = idxOf('stock', 'stok', 'qty');
-
-        return lines.slice(1).map((line, idx) => {
-          const cols = parseCsvLine(line);
-          return {
-            id: idx + 1,
-            code: iCode >= 0 ? cols[iCode] : '',
-            name: (iName >= 0 ? cols[iName] : cols[0]) || `Barang ${idx + 1}`,
-            category: (iCat >= 0 ? cols[iCat] : '') || 'Umum',
-            price: Number(String(iPrice >= 0 ? cols[iPrice] : 0).replace(/[^\d.-]/g, '')) || 0,
-            oldPrice: Number(String(iOld >= 0 ? cols[iOld] : 0).replace(/[^\d.-]/g, '')) || 0,
-            stock: Number(String(iStock >= 0 ? cols[iStock] : 0).replace(/[^\d.-]/g, '')) || 0
-          };
-        }).filter(p => p.name);
-      }
-
-      const data = JSON.parse(text);
-      if (Array.isArray(data)) return data;
-      if (Array.isArray(data.products)) return data.products;
-      if (Array.isArray(data.items)) return data.items;
-      return [];
-    }
-
-    function importFromKasirDB(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const mode = document.getElementById('sync-mode-select')?.value || 'replace';
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const rawText = String(e.target.result || '');
-          let meta = null;
-          try {
-            const parsed = JSON.parse(rawText);
-            if (parsed && !Array.isArray(parsed) && typeof parsed === 'object') {
-              meta = parsed;
-            }
-          } catch (_) {}
-
-          const incoming = parseKasirFileContent(rawText, file.name);
-          if (!Array.isArray(incoming) || incoming.length === 0) {
-            showToast('File tidak memiliki daftar barang yang valid.');
-            event.target.value = '';
-            return;
-          }
-
-          if (meta && meta.waNumber) {
-            state.waNumber = String(meta.waNumber).trim();
-          }
-          if (meta && typeof meta.promoTag === 'string') {
-            state.promoTag = meta.promoTag.trim();
-          }
-          if (meta && meta.adminPinHash) {
-            adminAuth.pinHash = String(meta.adminPinHash);
-            adminAuth.failedAttempts = 0;
-            adminAuth.lockUntil = 0;
-            saveAdminAuth();
-          }
-
-          const findExisting = (code, name) => {
-            const c = String(code || '').trim();
-            const n = String(name || '').trim().toLowerCase();
-            return state.items.find(it =>
-              (c && String(it.code || '').trim() === c) ||
-              (n && String(it.name || '').trim().toLowerCase() === n)
-            );
-          };
-
-          const normalized = incoming.map((p, idx) => {
-            const name = p.name || p.nama || `Barang ${idx + 1}`;
-            const code = String(p.code || p.kode || '').trim();
-            const existing = findExisting(code, name);
-            return {
-              id: existing?.id || p.id || (Date.now() + idx),
-              code: code || existing?.code || '',
-              name,
-              category: p.category || p.kategori || existing?.category || 'Umum',
-              price: Number(p.price ?? p.harga ?? existing?.price ?? 0) || 0,
-              oldPrice: Number(p.oldPrice ?? existing?.oldPrice ?? 0) || 0,
-              stock: Number(p.stock ?? p.stok ?? existing?.stock ?? 0) || 0,
-              photo: p.photo || existing?.photo || makePlaceholderSvg(name, '#173573', '#0b1936')
-            };
-          });
-
-          if (mode === 'replace') {
-            state.items = normalized;
-            state.selectedCategory = 'Semua';
-          } else {
-            const nextList = [...state.items];
-            normalized.forEach(item => {
-              const c = String(item.code || '').trim();
-              const n = String(item.name || '').trim().toLowerCase();
-              const pos = nextList.findIndex(it =>
-                (c && String(it.code || '').trim() === c) ||
-                (n && String(it.name || '').trim().toLowerCase() === n)
-              );
-              if (pos >= 0) nextList[pos] = { ...nextList[pos], ...item };
-              else nextList.push(item);
-            });
-            state.items = nextList;
-          }
-
-          state.lastSyncAt = new Date().toLocaleString('id-ID');
-          state.cart = {};
-          saveState();
-          renderPromoTag();
-          renderCategories();
-          renderCatalog();
-          renderSettingModalContent();
-          showToast(`Sinkron offline sukses (${normalized.length} barang).`);
-        } catch (err) {
-          showToast('Gagal membaca file .DB / .JSON / .CSV.');
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
-    function syncFromLocalKasirStorage() {
-      try {
-        const raw = localStorage.getItem(KASIR_STORAGE_KEY);
-        if (!raw) {
-          showToast('Data kasir lokal belum ditemukan. Gunakan Impor Backup .DB / .JSON.', 'error');
-          return;
-        }
-        const kasirDb = JSON.parse(raw);
-        if (!Array.isArray(kasirDb.products) || kasirDb.products.length === 0) {
-          showToast('Daftar barang di database kasir lokal kosong.');
-          return;
-        }
-        const nextList = [...state.items];
-        kasirDb.products.forEach((p, idx) => {
-          const code = String(p.code || '').trim();
-          const name = p.name || `Barang ${idx + 1}`;
-          const pos = nextList.findIndex(it =>
-            (code && String(it.code || '').trim() === code) ||
-            String(it.name || '').trim().toLowerCase() === name.toLowerCase()
-          );
-          const merged = {
-            id: pos >= 0 ? nextList[pos].id : (p.id || Date.now() + idx),
-            code,
-            name,
-            category: pos >= 0 ? (nextList[pos].category || 'Umum') : 'Umum',
-            price: Number(p.price) || 0,
-            oldPrice: pos >= 0 ? (nextList[pos].oldPrice || 0) : 0,
-            stock: Number(p.stock) || 0,
-            photo: pos >= 0 ? (nextList[pos].photo || makePlaceholderSvg(name, '#173573', '#0b1936')) : makePlaceholderSvg(name, '#173573', '#0b1936')
-          };
-          if (pos >= 0) nextList[pos] = merged;
-          else nextList.push(merged);
-        });
-        state.items = nextList;
-        state.lastSyncAt = new Date().toLocaleString('id-ID') + ' (Kasir Lokal)';
-        state.cart = {};
-        saveState();
-        renderCategories();
-        renderCatalog();
-        renderSettingModalContent();
-        showToast(`Berhasil sinkron ${kasirDb.products.length} barang dari Kasir Offline.`);
-      } catch (err) {
-        showToast('Gagal membaca database kasir lokal.');
-      }
-    }
-
-    function downloadTextFile(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function exportCatalogJSON() {
-      const payload = {
-        app: 'Brajagift — Koperasi Brajamusti Korpasgat',
-        exportedAt: new Date().toISOString(),
-        products: state.items.map(({ id, code, name, category, price, oldPrice, stock }) => ({
-          id, code, name, category, price, oldPrice, stock
-        }))
-      };
-      downloadTextFile('brajagift_kasir_sync.json', JSON.stringify(payload, null, 2), 'application/json');
-      showToast('File brajagift_kasir_sync.json berhasil diunduh.');
-    }
-
-    function exportCatalogWithPhotosJSON() {
-      const payload = {
-        app: 'Brajagift — Koperasi Brajamusti Korpasgat',
-        includesPhotos: true,
-        exportedAt: new Date().toISOString(),
-        waNumber: state.waNumber || '',
-        promoTag: state.promoTag || '',
-        adminPinHash: adminAuth.pinHash || '',
-        products: state.items.map(({ id, code, name, category, price, oldPrice, stock, photo }) => ({
-          id, code, name, category, price, oldPrice, stock, photo: photo || ''
-        }))
-      };
-      downloadTextFile('brajagift_katalog_dengan_foto.json', JSON.stringify(payload), 'application/json');
-      showToast('File brajagift_katalog_dengan_foto.json berhasil diunduh (termasuk foto, WA, banner & PIN).');
-    }
-
-    function exportCatalogCSV() {
-      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const header = ['code', 'name', 'category', 'price', 'oldPrice', 'stock'].join(',');
-      const rows = state.items.map(it =>
-        [esc(it.code), esc(it.name), esc(it.category), it.price, it.oldPrice || 0, it.stock].join(',')
-      );
-      downloadTextFile('brajagift_kasir_sync.csv', [header, ...rows].join('\n'), 'text/csv;charset=utf-8;');
-      showToast('File brajagift_kasir_sync.csv berhasil diunduh.');
     }
 
     function renderCategories() {
-      const bar = document.getElementById('category-bar');
-      if (!bar) return;
       const cats = ['Semua', ...new Set(state.items.map(i => i.category || 'Umum'))];
-      bar.innerHTML = cats.map(c => `
-        <button class="cat-chip ${state.selectedCategory === c ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
-      `).join('');
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = cats.map(c => {
+        const active = state.selectedCategory === c;
+        return `<button onclick="selectCategory('${c.replace(/'/g, "\\'")}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-[#ee4d2d] text-white shadow' : 'bg-white text-gray-700 border border-gray-200'}">${c}</button>`;
+      }).join('');
     }
 
     function selectCategory(cat) {
       state.selectedCategory = cat;
       renderCategories();
-      renderCatalog();
+      renderGrid();
     }
 
-    function resetSearch() {
-      document.getElementById('search-input').value = '';
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
       state.selectedCategory = 'Semua';
       renderCategories();
-      renderCatalog();
+      renderGrid();
     }
 
-    function renderCatalog() {
-      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-      const grid = document.getElementById('catalog-grid');
+    function itemKey(item) {
+      return item.code || item.name;
+    }
+
+    function renderGrid() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grid = document.getElementById('productGrid');
       const list = state.items.filter(item => {
         const matchCat = state.selectedCategory === 'Semua' || (item.category || 'Umum') === state.selectedCategory;
-        const matchQ = !q || item.name.toLowerCase().includes(q) || String(item.code || '').toLowerCase().includes(q);
+        const matchQ = !q || item.name.toLowerCase().includes(q) || (item.code || '').toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
-      grid.innerHTML = list.map(item => {
-        const qty = state.cart[item.id] || 0;
-        const hasDisc = Number(item.oldPrice) > Number(item.price);
-        const pct = hasDisc ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100) : 0;
-        const fallbackSrc = makePlaceholderSvg(item.name, '#173573', '#0b1936');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center text-sm text-gray-500 py-10 bg-white rounded-2xl border">Barang tidak ditemukan.</div>`;
+        return;
+      }
 
+      grid.innerHTML = list.map(item => {
+        const key = itemKey(item).replace(/'/g, "\\'");
+        const qty = state.cart[itemKey(item)] || 0;
+        const hasDisc = item.oldPrice > item.price;
+        const discPct = hasDisc ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100) : 0;
+        const imgHtml = item.photo
+          ? `<img src="${item.photo}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+          : `<div class="w-full h-full bg-gradient-to-br from-[#0f172a] to-[#1e3a8a] flex flex-col items-center justify-center p-2 text-center text-white">
+               <div class="w-10 h-10 rounded-xl bg-amber-400/90 mb-1.5"></div>
+               <div class="text-xs font-extrabold leading-tight line-clamp-2">${item.name}</div>
+               <div class="text-[9px] text-amber-200 tracking-wider mt-0.5">KOPERASI BRAJAMUSTI</div>
+             </div>`;
         return `
-          <div class="item-card">
-            <div>
-              <div class="item-thumb-wrap" onclick="openDetailModal(${item.id})">
-                ${hasDisc ? `<span class="badge-discount">HEMAT ${pct}%</span>` : ''}
-                <img class="item-thumb" src="${getItemPhoto(item)}" alt="${item.name.replace(/"/g, '&quot;')}" onerror="this.onerror=null;this.src='${fallbackSrc}';">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col">
+            <div class="relative aspect-square overflow-hidden bg-gray-100">
+              ${imgHtml}
+              ${hasDisc ? `<span class="absolute top-2 left-2 bg-[#ee4d2d] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow">HEMAT ${discPct}%</span>` : ''}
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold uppercase text-gray-400">${item.category || 'Umum'}</div>
+                <div class="font-bold text-xs sm:text-sm text-gray-800 line-clamp-2 leading-snug">${item.name}</div>
+                <div class="text-[11px] text-gray-500 mt-0.5">Stok: ${item.stock ?? 0}</div>
               </div>
-              <div class="item-body" style="padding-bottom:4px;">
-                <div>
-                  <div class="item-cat">${item.category || 'Umum'}</div>
-                  <div class="item-name" onclick="openDetailModal(${item.id})">${item.name}</div>
-                  <div class="item-stock">Stok: ${item.stock}</div>
+              <div>
+                ${hasDisc ? `<div class="text-[11px] text-gray-400 line-through">${formatRp(item.oldPrice)}</div>` : ''}
+                <div class="font-extrabold text-[#ee4d2d] text-sm">${formatRp(item.price)}</div>
+                <div class="flex items-center justify-between gap-1 mt-2">
+                  <button onclick="updateCart('${key}', -1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">-</button>
+                  <span class="font-extrabold text-sm">${qty}</span>
+                  <button onclick="updateCart('${key}', 1)" class="w-8 h-8 rounded-lg bg-[#ee4d2d] hover:bg-[#d73211] text-white font-bold text-sm">+</button>
                 </div>
               </div>
             </div>
-            <div class="item-body" style="padding-top:2px;">
-              <div>
-                ${hasDisc ? `<div class="price-strike">${formatRp(item.oldPrice)}</div>` : ''}
-                <div class="item-price">${formatRp(item.price)}</div>
-              </div>
-              <div class="qty-row">
-                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                <strong>${qty}</strong>
-                <button class="qty-btn" style="background:#ea580c;" onclick="changeQty(${item.id}, 1)">+</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('') || '<p style="color:var(--muted);">Barang tidak ditemukan.</p>';
-
-      updateBottomBar();
+          </div>`;
+      }).join('');
     }
 
-    function openDetailModal(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      document.getElementById('detail-title').innerText = item.name;
-      document.getElementById('detail-img').src = getItemPhoto(item);
-      document.getElementById('detail-meta').innerText = `Kategori: ${item.category || 'Umum'} • Kode: ${item.code || '-'} • Stok: ${item.stock}`;
-      document.getElementById('detail-price').innerText = formatRp(item.price);
-      document.getElementById('detail-add-btn').onclick = () => {
-        changeQty(item.id, 1);
-        closeModal('detail-modal');
-      };
-      document.getElementById('detail-modal').classList.add('open');
+    function updateCart(key, delta) {
+      const next = (state.cart[key] || 0) + delta;
+      if (next <= 0) delete state.cart[key];
+      else state.cart[key] = next;
+      saveState();
+      renderCartBar();
+      renderGrid();
     }
 
-    function changeQty(id, delta) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      const next = (state.cart[id] || 0) + delta;
-      if (next <= 0) {
-        delete state.cart[id];
-      } else if (next > item.stock) {
-        showToast('Jumlah melebihi stok tersedia (' + item.stock + ').');
-        return;
-      } else {
-        state.cart[id] = next;
-      }
-      renderCatalog();
+    function renderCartBar() {
+      let count = 0;
+      let total = 0;
+      Object.entries(state.cart).forEach(([k, qty]) => {
+        const item = state.items.find(i => itemKey(i) === k);
+        if (item) { count += qty; total += item.price * qty; }
+      });
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = formatRp(total);
+    }
+
+    function openCheckoutModal() {
+      const listEl = document.getElementById('checkoutList');
+      let total = 0;
+      const entries = Object.entries(state.cart).filter(([k, q]) => q > 0);
+      if (!entries.length) return showToast('Keranjang masih kosong.');
+      listEl.innerHTML = entries.map(([k, qty]) => {
+        const item = state.items.find(i => itemKey(i) === k);
+        if (!item) return '';
+        const sub = item.price * qty;
+        total += sub;
+        return `<div class="flex justify-between items-center bg-gray-50 p-2 rounded-xl">
+                  <div>
+                    <div class="font-bold text-xs">${item.name}</div>
+                    <div class="text-[11px] text-gray-500">${qty} x ${formatRp(item.price)}</div>
+                  </div>
+                  <div class="font-bold text-xs text-[#ee4d2d]">${formatRp(sub)}</div>
+                </div>`;
+      }).join('');
+      document.getElementById('checkoutTotal').textContent = formatRp(total);
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById('buyerName').value.trim();
+      const unit = document.getElementById('buyerUnit').value.trim();
+      const delivery = document.getElementById('deliveryMethod').value;
+      const payment = document.getElementById('paymentMethod').value;
+      const note = document.getElementById('buyerNote').value.trim();
+      let total = 0;
+      const lines = Object.entries(state.cart).map(([k, qty]) => {
+        const item = state.items.find(i => itemKey(i) === k);
+        if (!item) return '';
+        const sub = item.price * qty;
+        total += sub;
+        return `- ${item.name} (${qty} x ${formatRp(item.price)}) = ${formatRp(sub)}`;
+      }).filter(Boolean);
+
+      return [
+        '*PESANAN BRAJAGIFT*',
+        `Nama: ${name || '-'}`,
+        `Satuan/Bagian: ${unit || '-'}`,
+        `Pengambilan: ${delivery}`,
+        `Pembayaran: ${payment}`,
+        note ? `Catatan: ${note}` : '',
+        '',
+        '*Daftar Barang:*',
+        ...lines,
+        '',
+        `*Total: ${formatRp(total)}*`
+      ].filter((x, i, arr) => x !== '' || arr[i - 1] !== '').join('\n');
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById('buyerName').value.trim();
+      if (!name) return showToast('Mohon isi Pangkat / Nama Anggota.');
+      const msg = buildOrderMessage();
+      const wa = (state.waNumber || '').replace(/\D/g, '');
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyOrderText() {
+      const msg = buildOrderMessage();
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Pesan pesanan disalin!');
     }
 
     function clearCart() {
       state.cart = {};
-      lastWaMessage = '';
-      const fb = document.getElementById('wa-fallback-box');
-      if (fb) fb.style.display = 'none';
-      renderCatalog();
-      renderCartModal();
+      saveState();
+      renderCartBar();
+      renderGrid();
+      closeModal('checkoutModal');
       showToast('Keranjang dikosongkan.');
-    }
-    function copyOrderMessage() {
-      if (!lastWaMessage) {
-        showToast('Belum ada pesan pesanan untuk disalin.');
-        return;
-      }
-      const ta = document.createElement('textarea');
-      ta.value = lastWaMessage;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Pesan pesanan berhasil disalin!');
-      } catch (err) {
-        showToast('Gagal menyalin pesan.');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function sendOrderWhatsApp() {
-      const { lines, total } = getCartSummary();
-      if (lines.length === 0) {
-        showToast('Keranjang masih kosong. Klik tombol + pada barang dulu.');
-        return;
-      }
-      const name = document.getElementById('buyer-name').value.trim();
-      if (!name) {
-        showToast('Silakan isi Pangkat / Nama Anggota.');
-        return;
-      }
-
-      const unit = document.getElementById('buyer-unit').value.trim() || '-';
-      const pickup = document.getElementById('pickup-method').value;
-      const pay = document.getElementById('pay-method').value;
-      const note = document.getElementById('buyer-note').value.trim() || '-';
-
-      const itemText = lines.map(({ item, qty, sub }, idx) =>
-        `${idx + 1}. ${item.name} (${qty}x) = ${formatRp(sub)}`
-      ).join('\n');
-
-      const msg =
-        `*PESANAN BRAJAGIFT — KOPERASI BRAJAMUSTI*\n` +
-        `Nama: ${name}\n` +
-        `Satuan/Bagian: ${unit}\n` +
-        `Pengambilan: ${pickup}\n` +
-        `Pembayaran: ${pay}\n` +
-        `-----------------------------\n` +
-        `${itemText}\n` +
-        `-----------------------------\n` +
-        `*Total: ${formatRp(total)}*\n` +
-        `Catatan: ${note}`;
-
-      lastWaMessage = msg;
-      const cleanPhone = (state.waNumber || '').replace(/\D/g, '');
-      const url = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
-      const fb = document.getElementById('wa-fallback-box');
-      const link = document.getElementById('wa-direct-link');
-      if (link) link.href = url;
-      if (fb) fb.style.display = 'block';
-
-      try {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        // Fallback links remain visible below the button
-      }
-      showToast('Siap! Gunakan tombol "Buka Link WA" jika tab tidak terbuka.');
-    }
-
-    function getCartSummary() {
-      let count = 0;
-      let total = 0;
-      const lines = [];
-      Object.entries(state.cart).forEach(([id, qty]) => {
-        const item = state.items.find(i => String(i.id) === String(id));
-        if (item && qty > 0) {
-          const sub = item.price * qty;
-          count += qty;
-          total += sub;
-          lines.push({ item, qty, sub });
-        }
-      });
-      return { count, total, lines };
-    }
-
-    function updateBottomBar() {
-      const { count, total } = getCartSummary();
-      document.getElementById('bar-count').innerText = count + ' item';
-      document.getElementById('bar-total').innerText = formatRp(total);
-    }
-
-    function openCheckoutModal() {
-      renderCartModal();
-      document.getElementById('checkout-modal').classList.add('open');
-    }
-
-    function renderCartModal() {
-      const { total, lines } = getCartSummary();
-      const box = document.getElementById('cart-list');
-      if (lines.length === 0) {
-        box.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Keranjang masih kosong.</p>';
-      } else {
-        box.innerHTML = lines.map(({ item, qty, sub }) => `
-          <div class="cart-line">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <img class="cart-mini-thumb" src="${getItemPhoto(item)}" alt="">
-              <div>
-                <strong>${item.name}</strong><br>
-                <small style="color:var(--muted);">${qty} x ${formatRp(item.price)}</small>
-              </div>
-            </div>
-            <strong>${formatRp(sub)}</strong>
-          </div>
-        `).join('');
-      }
-      document.getElementById('modal-total').innerText = formatRp(total);
-    }
-
-    function handlePhotoUpload(event) {
-      const file = event.target.files[0];
-      const id = document.getElementById('photo-item-select').value;
-      const item = state.items.find(it => String(it.id) === String(id));
-      if (!file || !item) return;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 480;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          item.photo = canvas.toDataURL('image/jpeg', 0.72);
-          saveState();
-          renderCatalog();
-          showToast(`Foto untuk "${item.name}" berhasil dipasang.`);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function saveSettings() {
-      state.waNumber = document.getElementById('wa-number-input').value.trim() || '6281234567890';
-      const promoInput = document.getElementById('promo-tag-input');
-      state.promoTag = promoInput ? promoInput.value.trim() : '';
-      saveState();
-      renderPromoTag();
-      closeModal('setting-modal');
-      showToast('Pengaturan WA & label banner disimpan.');
-    }
-
-    function resetDefaultCatalog() {
-      state.items = DEFAULT_ITEMS.map(x => ({ ...x }));
-      state.cart = {};
-      saveState();
-      renderCategories();
-      renderCatalog();
-      showToast('Katalog dikembalikan ke data bawaan.');
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+      document.getElementById(id).classList.add('hidden');
     }
 
+    // --- Admin ---
+    function openAdminGate() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+    }
+
+    function verifyPin() {
+      const now = Date.now();
+      const errEl = document.getElementById('pinError');
+      if (now < pinLockedUntil) {
+        const s = Math.ceil((pinLockedUntil - now) / 1000);
+        errEl.textContent = `Terkunci! Coba lagi ${s} detik.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const input = document.getElementById('pinInput').value.trim();
+      const savedHash = localStorage.getItem(PIN_KEY) || DEFAULT_PIN_HASH;
+      if (simpleHash(input) === savedHash) {
+        pinFailCount = 0;
+        closeModal('pinModal');
+        openAdminModal();
+      } else {
+        pinFailCount++;
+        if (pinFailCount >= 3) {
+          pinLockedUntil = Date.now() + 30000;
+          pinFailCount = 0;
+          errEl.textContent = 'Salah 3x! Terkunci 30 detik.';
+        } else {
+          errEl.textContent = `PIN salah (${pinFailCount}/3).`;
+        }
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById('waInput').value = state.waNumber;
+      document.getElementById('promoTagInput').value = state.promoTag;
+      document.getElementById('gsheetUrlInput').value = state.gsheetUrl || '';
+      document.getElementById('gscriptUrlInput').value = state.gscriptUrl || '';
+      document.getElementById('adminSyncInfo').textContent = state.lastSyncAt ? `Terakhir sinkron: ${state.lastSyncAt}` : 'Belum pernah sinkronisasi offline.';
+      populateItemSelects();
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    function populateItemSelects() {
+      const opts = state.items.map(i => `<option value="${itemKey(i)}">${i.name}</option>`).join('');
+      document.getElementById('photoItemSelect').innerHTML = opts;
+      document.getElementById('discItemSelect').innerHTML = opts;
+      updateDiscInfo();
+    }
+
+    function saveBasicSettings() {
+      state.waNumber = document.getElementById('waInput').value.trim();
+      state.promoTag = document.getElementById('promoTagInput').value.trim();
+      state.gsheetUrl = document.getElementById('gsheetUrlInput').value.trim();
+      state.gscriptUrl = document.getElementById('gscriptUrlInput').value.trim();
+      saveState();
+      renderPromoTag();
+      showToast('Pengaturan disimpan!');
+    }
+
+    function toCSVExportUrl(url) {
+      const m = (url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (m) return `https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv`;
+      return url;
+    }
+
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      const splitLine = (line) => {
+        const res = [];
+        let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') { inQ = !inQ; }
+          else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
+          else { cur += ch; }
+        }
+        res.push(cur.trim());
+        return res;
+      };
+      const headers = splitLine(lines[0]).map(h => h.toLowerCase().trim());
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitLine(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = cols[idx] ?? '');
+        if (String(obj.code || '').toUpperCase() === '__ADMIN_PIN__') {
+          if (obj.name) localStorage.setItem(PIN_KEY, obj.name);
+          continue;
+        }
+        if (!obj.name) continue;
+        out.push({
+          code: obj.code || '',
+          name: obj.name || '',
+          category: obj.category || 'Umum',
+          price: Number(String(obj.price || '0').replace(/[^\d.-]/g, '')) || 0,
+          oldPrice: Number(String(obj.oldprice || obj.oldPrice || '0').replace(/[^\d.-]/g, '')) || 0,
+          stock: Number(String(obj.stock || '0').replace(/[^\d.-]/g, '')) || 0,
+          photo: obj.photo || ''
+        });
+      }
+      return out;
+    }
+
+    function mergeCatalog(newItems, mode = 'replace') {
+      const existingMap = {};
+      state.items.forEach(it => {
+        if (it.code) existingMap['c:' + it.code] = it;
+        if (it.name) existingMap['n:' + it.name.toLowerCase()] = it;
+      });
+
+      const normalized = newItems.map(n => {
+        const old = (n.code && existingMap['c:' + n.code]) || (n.name && existingMap['n:' + n.name.toLowerCase()]);
+        return {
+          code: n.code || (old ? old.code : ''),
+          name: n.name || (old ? old.name : ''),
+          category: n.category || (old ? old.category : 'Umum'),
+          price: Number(n.price) || 0,
+          oldPrice: Number(n.oldPrice) || (old ? old.oldPrice : 0),
+          stock: Number(n.stock) || 0,
+          photo: n.photo || (old ? old.photo : '')
+        };
+      });
+
+      if (mode === 'merge') {
+        const map = {};
+        state.items.forEach(it => map[itemKey(it)] = it);
+        normalized.forEach(it => map[itemKey(it)] = it);
+        state.items = Object.values(map);
+      } else {
+        state.items = normalized;
+      }
+
+      state.lastSyncAt = new Date().toLocaleString('id-ID');
+      saveState();
+      renderCategories();
+      renderGrid();
+      renderCartBar();
+      populateItemSelects();
+      document.getElementById('adminSyncInfo').textContent = `Terakhir sinkron: ${state.lastSyncAt}`;
+      document.getElementById('publicSyncStatus').textContent = `Katalog diperbarui: ${state.lastSyncAt}`;
+    }
+
+    async function syncFromGoogleSheet(showMsg = false) {
+      const url = (document.getElementById('gsheetUrlInput')?.value || state.gsheetUrl || '').trim();
+      if (!url) return;
+      state.gsheetUrl = url;
+      try {
+        if (showMsg) showToast('Menarik data dari Google Sheets...');
+        const res = await fetch(toCSVExportUrl(url) + '&t=' + Date.now());
+        if (!res.ok) throw new Error('Gagal akses Google Sheets');
+        const text = await res.text();
+        const items = parseCSV(text);
+        if (items.length) {
+          mergeCatalog(items, 'replace');
+          if (showMsg) showToast(`Sinkronisasi berhasil: ${items.length} barang`);
+        } else if (showMsg) {
+          showToast('Data Google Sheets kosong / header tidak sesuai.');
+        }
+      } catch (err) {
+        if (showMsg) showToast('Gagal menarik Google Sheets. Pastikan akses Viewer.');
+      }
+    }
+
+    async function pushAllItemsToGoogleSheet() {
+      const scriptUrl = (document.getElementById('gscriptUrlInput')?.value || state.gscriptUrl || '').trim();
+      if (!scriptUrl) return showToast('URL Web App Apps Script belum diisi.');
+      state.gscriptUrl = scriptUrl;
+      saveState();
+
+      try {
+        showToast('Mengirim semua barang ke Google Sheets...');
+        const payloadItems = state.items.map(i => ({
+          code: i.code || '',
+          name: i.name || '',
+          category: i.category || 'Umum',
+          price: Number(i.price) || 0,
+          oldPrice: Number(i.oldPrice) || 0,
+          stock: Number(i.stock) || 0
+        }));
+        await fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'bulkSync',
+            items: payloadItems
+          })
+        });
+        showToast(`Berhasil mengirim ${payloadItems.length} barang ke Google Sheets!`);
+      } catch (err) {
+        showToast('Gagal mengirim ke Google Sheets.');
+      }
+    }
+
+    function saveItemDiscount() {
+      const key = document.getElementById('discItemSelect').value;
+      const oldVal = Number(document.getElementById('discOldPriceInput').value) || 0;
+      const item = state.items.find(i => itemKey(i) === key);
+      if (!item) return;
+      item.oldPrice = oldVal > item.price ? oldVal : 0;
+      saveState();
+      renderGrid();
+      showToast(item.oldPrice ? 'Diskon berhasil disimpan!' : 'Harga coret harus lebih besar dari harga jual.');
+    }
+
+    function clearItemDiscount() {
+      const key = document.getElementById('discItemSelect').value;
+      const item = state.items.find(i => itemKey(i) === key);
+      if (!item) return;
+      item.oldPrice = 0;
+      document.getElementById('discOldPriceInput').value = '';
+      saveState();
+      renderGrid();
+      showToast('Diskon dihapus.');
+    }
+
+    async function changeAdminPin() {
+      const p1 = document.getElementById('newPinInput').value.trim();
+      const p2 = document.getElementById('confirmPinInput').value.trim();
+      if (!/^\d{4,8}$/.test(p1)) return showToast('PIN harus 4–8 digit angka');
+      if (p1 !== p2) return showToast('Konfirmasi PIN tidak sama');
+      const pinHash = simpleHash(p1);
+      localStorage.setItem(PIN_KEY, pinHash);
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('confirmPinInput').value = '';
+
+      if (state.gscriptUrl) {
+        try {
+          await fetch(state.gscriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'updatePin', pinHash })
+          });
+          showToast('PIN Admin disimpan lokal & dikirim ke Google Sheets!');
+        } catch (_) {
+          showToast('PIN disimpan lokal, gagal kirim ke Google Sheets.');
+        }
+      } else {
+        showToast('PIN Admin berhasil diubah!');
+      }
+    }
+
+    function downloadFile(filename, content, type = 'application/json') {
+      const blob = new Blob([content], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function exportJSON() {
+      const data = state.items.map(({ photo, ...rest }) => rest);
+      downloadFile('brajagift_kasir_sync.json', JSON.stringify(data, null, 2));
+    }
+
+    function exportCSV() {
+      const rows = ['code,name,category,price,oldPrice,stock'];
+      state.items.forEach(i => {
+        rows.push(`"${i.code || ''}","${(i.name || '').replace(/"/g, '""')}","${i.category || 'Umum'}",${i.price || 0},${i.oldPrice || 0},${i.stock || 0}`);
+      });
+      downloadFile('brajagift_kasir_sync.csv', rows.join('\n'), 'text/csv;charset=utf-8');
+    }
+
+    function exportCatalogWithPhotos() {
+      const payload = {
+        waNumber: state.waNumber,
+        promoTag: state.promoTag,
+        gsheetUrl: state.gsheetUrl,
+        adminPinHash: localStorage.getItem(PIN_KEY) || DEFAULT_PIN_HASH,
+        items: state.items
+      };
+      downloadFile('brajagift_katalog_dengan_foto.json', JSON.stringify(payload, null, 2));
+    }
+
+    // Init
     loadState();
-    ensureDefaultPinHash();
     renderPromoTag();
     renderCategories();
-    renderCatalog();
-    autoLoadPublishedCatalog();
+    renderGrid();
+    renderCartBar();
+    syncFromGoogleSheet(false);
 
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
 </body>
