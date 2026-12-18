@@ -468,14 +468,15 @@
       <div class="form-group">
         <label>Mode Sinkronisasi Harga &amp; Stok</label>
         <select id="sync-mode-select">
+          <option value="replace" selected>Ganti Semua Katalog dari File Kasir (Hapus katalog lama)</option>
           <option value="merge">Gabung &amp; Update (pertahankan foto &amp; barang lain)</option>
-          <option value="replace">Ganti Semua Katalog dari File Kasir</option>
         </select>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
         <button class="btn btn-success" style="flex:1; padding:9px;" onclick="exportCatalogJSON()">Ekspor .JSON (Kasir)</button>
         <button class="btn btn-secondary" style="flex:1; padding:9px;" onclick="exportCatalogCSV()">Ekspor .CSV (Excel)</button>
       </div>
+      <button class="btn btn-blue" style="width:100%; padding:9px; margin-bottom:10px;" onclick="exportCatalogWithPhotosJSON()">Ekspor Katalog + Foto (.JSON)</button>
       <button class="btn btn-orange" style="width:100%; padding:9px; margin-bottom:10px;" onclick="syncFromLocalKasirStorage()">Sinkron Langsung dari Kasir (Browser Ini)</button>
       <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
       <div style="font-size:0.84rem; font-weight:800; color:#fed7aa; margin-bottom:8px;">Coba Pasang Foto dari HP / Galeri</div>
@@ -843,7 +844,7 @@
     function importFromKasirDB(event) {
       const file = event.target.files[0];
       if (!file) return;
-      const mode = document.getElementById('sync-mode-select')?.value || 'merge';
+      const mode = document.getElementById('sync-mode-select')?.value || 'replace';
 
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -882,6 +883,7 @@
 
           if (mode === 'replace') {
             state.items = normalized;
+            state.selectedCategory = 'Semua';
           } else {
             const nextList = [...state.items];
             normalized.forEach(item => {
@@ -980,6 +982,19 @@
       };
       downloadTextFile('brajagift_kasir_sync.json', JSON.stringify(payload, null, 2), 'application/json');
       showToast('File brajagift_kasir_sync.json berhasil diunduh.');
+    }
+
+    function exportCatalogWithPhotosJSON() {
+      const payload = {
+        app: 'Brajagift — Koperasi Brajamusti Korpasgat',
+        includesPhotos: true,
+        exportedAt: new Date().toISOString(),
+        products: state.items.map(({ id, code, name, category, price, oldPrice, stock, photo }) => ({
+          id, code, name, category, price, oldPrice, stock, photo: photo || ''
+        }))
+      };
+      downloadTextFile('brajagift_katalog_dengan_foto.json', JSON.stringify(payload), 'application/json');
+      showToast('File brajagift_katalog_dengan_foto.json berhasil diunduh.');
     }
 
     function exportCatalogCSV() {
